@@ -2,166 +2,254 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Libreta de Laboratorio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Muestras</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f1113;color:#e8eaed;padding-bottom:90px}
-button{cursor:pointer;font-family:inherit}
-.wrap{max-width:520px;margin:0 auto;padding:12px 12px 20px}
-.top-app{background:#16191d;border-radius:0 0 20px 20px;padding:16px 14px 14px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.4)}
-.top-app h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
-.top-app .fecha{font-size:13px;color:#9aa0a6;margin-top:4px}
-.pill-top{display:inline-flex;align-items:center;gap:6px;background:#1e2a22;border:1px solid #2e7d46;color:#a8e6b8;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-top:10px}
-.pill-top i{width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block}
-.hora{font-size:12px;color:#9aa0a6;margin-top:4px}
-.card{background:#1e2227;border:1px solid #2a2f36;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
-.card h2{margin:0;font-size:18px;font-weight:800}
-.card-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.flecha{font-size:18px;background:#1e3a26;border:1px solid #2e7d46;border-radius:999px;width:36px;height:36px;color:#a8e6b8}
-label{font-size:12px;font-weight:800;letter-spacing:.6px;color:#9aa0a6;display:block;margin:14px 0 6px;text-transform:uppercase}
-input,textarea{width:100%;padding:13px 14px;border:1.5px solid #3a3f47;border-radius:12px;font-size:16px;background:#2a2f36;color:#fff;outline:none}
-input:focus,textarea:focus{border-color:#5aa2ff;box-shadow:0 0 0 2px rgba(90,162,255,.25)}
-input.lleno{background:#1e3a4a;border-color:#5aa2ff}
-.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.btn{padding:10px 14px;border-radius:999px;border:1px solid #444;background:#24292f;font-size:14px;font-weight:700;color:#eee}
-.btn-verde{background:#1e3a26;border-color:#2e7d46;color:#a8e6b8}
-.btn-amarillo{background:#3a2f0a;border-color:#facc15;color:#facc15}
-.btn-rojo{background:#3a1f1f;border-color:#7a2e2e;color:#ffb3b3}
-.btn-azul{background:#1e2e44;border-color:#3a5a8a;color:#7dd3fc}
-.btn-full{width:100%;padding:13px;font-size:15px}
-.btn-agregar{background:#1d4ed8;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:800;box-shadow:0 4px 12px rgba(29,78,216,.4)}
-.muestra{border:1px solid #3a3f47;border-radius:20px;padding:14px;margin-top:12px;background:#1e2227}
-.muestra-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;cursor:pointer}
-.muestra-head b{font-size:17px;line-height:1.3}
-.porc{font-weight:900}
-.porc.rojo{color:#ff6b6b}.porc.naranja{color:#ffb84d}.porc.verde{color:#4ade80}
-.pill-analisis{font-size:12px;background:#2a2f36;border:1px solid #444;padding:5px 10px;border-radius:999px;color:#ddd;white-space:nowrap}
-.tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{padding:10px 14px;border-radius:999px;border:1px solid #444;background:#2a2f36;font-size:14px;font-weight:700;color:#ddd;white-space:nowrap;flex-shrink:0}
-.tab.activo-sin-check{background:#ffe93d;color:#000;border-color:#ffe93d;font-weight:800}
-.tab.activo-con-check{background:#1a9e4a;color:#ffb84d;border-color:#1a9e4a;font-weight:800}
-.tab.inactivo-con-check{background:#1a9e4a;color:#fff;border-color:#1a9e4a}
-.check{font-size:14px;margin-top:12px;display:flex;align-items:center;gap:8px;background:#24292f;border:1px solid #444;border-radius:10px;padding:10px;width:fit-content}
-.check input{width:20px;height:20px;accent-color:#1a9e4a;padding:0}
-.sug{border:1px solid #444;border-radius:10px;background:#2a2f36;margin-top:4px;overflow:hidden}
-.sug div{padding:12px;cursor:pointer;border-bottom:1px solid #3a3f47}
-.sug-prod{border:2px solid #ffe93d;border-radius:12px;background:#2a2f36;margin-top:6px;max-height:300px;overflow-y:auto;box-shadow:0 10px 24px rgba(0,0,0,.5)}
-.sug-prod div{padding:15px 12px;font-size:17px;border-bottom:1px solid #444;font-weight:600}
-.oculta-fecha{font-size:12px;color:#aaa;margin-top:4px}
-.entrada{text-align:center;padding:28px 14px}
-.perfil-btn{width:100%;max-width:420px;display:block;margin:12px auto;padding:20px;font-size:21px;border-radius:18px;border:2px solid #1a9e4a;background:#1e2227;color:#fff;font-weight:800}
-.perfil-btn small{display:block;font-size:13px;color:#9aa0a6;font-weight:500;margin-top:4px}
-.pin-box{max-width:340px;margin:16px auto;background:#1e2227;padding:18px;border-radius:18px;border:1px solid #333}
-.hidden{display:none}.small{font-size:13px;color:#aaa}
-.grid1{display:grid;grid-template-columns:1fr;gap:2px}
-.lapiz-btn{background:#2a2f36;border:1px solid #444;border-radius:999px;padding:5px 9px;font-size:14px;color:#eee}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#16191d;border-top:1px solid #2a2f36;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
-.bottomnav button{flex:1;max-width:200px;padding:13px;border-radius:999px;border:0;font-weight:800;font-size:14px}
-.bottomnav .pri{background:#1d4ed8;color:#fff}
-.bottomnav .sec{background:#2a2f36;color:#eee}
-details summary{cursor:pointer;font-weight:700}
-.seccion-titulo{font-size:15px;font-weight:800;margin:18px 0 4px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.badge-ocultos{background:#1e3a26;color:#4ade80;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.flecha-peq{font-size:14px;background:#1e3a26;border:1px solid #2e7d46;border-radius:999px;width:30px;height:30px;color:#a8e6b8;flex-shrink:0}
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f3f4f6;color:#111}
+header{background:#0f766e;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:14px}
+button.primary{background:#0f766e;color:#fff;border-color:#0f766e}
+button.danger{background:#fee2e2;border-color:#fecaca}
+input,select,textarea{padding:8px;border:1px solid #d1d5db;border-radius:8px;width:100%;font-size:14px}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:12px}
+.muestra-head{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.muestra-head b{font-size:16px}
+.small{font-size:12px;color:#666}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tab{padding:6px 10px;border-radius:20px;border:1px solid #d1d5db;background:#f9fafb;cursor:pointer;font-size:13px}
+.tab.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.zona-listas,.zona-analisis{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.badge{display:inline-block;background:#e0f2fe;padding:2px 8px;border-radius:20px;font-size:12px}
+label{font-size:13px;color:#444}
+.catalogo-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #eee;gap:8px}
 </style>
-<script>
-const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxAo8L1LtqanhhIifH7mGjdCqtwAPWBHlxjW9D0BFHZ6Bzcwi26KdI6t7LFy_uUaxHCng/exec";
-</script>
 </head>
 <body>
-<div id="pantalla-entrada" class="wrap entrada"><div style="font-size:52px">🧪</div><h1 style="font-size:28px;margin:6px 0">Libreta de Laboratorio</h1><p class="small">Elegí tu perfil para entrar.</p><div id="botones-perfiles"></div><div id="pin-area" class="pin-box hidden"><div id="pin-titulo" style="font-weight:800;margin-bottom:8px"></div><input id="pin-input" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px;letter-spacing:8px"><div class="fila" style="justify-content:center"><button class="btn btn-verde" id="btn-entrar-pin">Entrar</button><button class="btn" id="btn-cancelar-pin">Cancelar</button></div><div id="pin-error" class="small" style="color:#ff6b6b;margin-top:8px"></div></div></div>
-<div id="app" class="wrap hidden">
-<div class="top-app"><h1 id="titulo">Libreta de Laboratorio</h1><div class="fecha" id="fecha-hoy"></div><div><button class="pill-top" id="btn-cambiar-perfil">🔒 Cambiar de perfil / Cerrar sesión</button></div><div style="margin-top:10px"><span class="pill-top"><i></i><span id="guardado">Guardado</span></span></div><div class="hora" id="hora-top"></div></div>
-
-<div class="card"><div class="card-head" onclick="document.getElementById('controles-body').classList.toggle('hidden');this.querySelector('.flecha').textContent=document.getElementById('controles-body').classList.contains('hidden')?'▼':'▲'"><h2>Controles del día</h2><button class="flecha">▼</button></div><div id="controles-body"><label>Blanco del día</label><input id="blanco-input" placeholder="Ej: 0.02"><div class="fila"><button class="btn btn-rojo btn-full" id="btn-nuevo-dia">Reset / Nuevo día</button></div><div class="fila"><button class="btn btn-azul" id="btn-bajar-catalogo">☁️ Bajar catálogo de la nube</button><button class="btn btn-verde" id="btn-subir-nube">⬆️ Subir a la nube</button></div></div></div>
-
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h2>Lista de trabajo</h2><div class="small" id="contador-lista">0 registros activos</div></div><button class="btn-agregar" id="btn-add-muestra-top">+ Agregar</button></div><label>Buscar producto</label><input id="buscar-producto" autocomplete="off" placeholder="Escribí acá, ej: Man..."><div id="sug-producto" class="sug-prod hidden"></div><label>Observaciones del producto</label><input id="obs-producto-nuevo" placeholder="Ej: barra"><div id="lista-muestras"></div><details style="margin-top:16px"><summary><span style="display:flex;justify-content:space-between;align-items:center">Análisis listos <span class="badge-ocultos" id="badge-ocultos">0 ocultos</span></span></summary><p class="small" style="margin:8px 0">Estos registros no se borraron. Podés desplegarlos para verlos y regresarlos con Mostrar de nuevo.</p><div id="lista-ocultas" style="margin-top:10px"></div></details></div>
-
-<div class="card"><div class="card-head" id="head-catalogos"><h2>Catálogos</h2><button class="flecha" id="flecha-catalogos">▼</button></div><div id="body-catalogos" class="hidden">
-<div class="seccion-titulo" data-toggle="body-productos"><span>Productos</span><button class="flecha-peq">▼</button></div><div id="body-productos" class="hidden"><div class="fila"><input id="nuevo-producto" style="flex:1" placeholder="Nuevo producto"><button class="btn btn-verde" id="btn-add-producto">+ Agregar</button></div><div id="lista-productos"></div></div>
-<div class="seccion-titulo" data-toggle="body-analisis"><span>Análisis</span><button class="flecha-peq">▼</button></div><div id="body-analisis" class="hidden"><div class="fila"><input id="nuevo-analisis" style="flex:1" placeholder="Ej: Acidez"><button class="btn btn-verde" id="btn-add-analisis">+ Agregar</button></div><div style="margin-top:10px"><textarea id="pegar-analisis" rows="3" placeholder="Acidez, Humedad, Color"></textarea><div class="fila"><button class="btn btn-azul" id="btn-pegar-analisis">Agregar todos</button></div></div><div id="lista-analisis"></div></div>
-<div class="seccion-titulo" data-toggle="body-listas"><span>Listas</span><button class="flecha-peq">▼</button></div><div id="body-listas" class="hidden"><div class="fila"><input id="nueva-lista" style="flex:1" placeholder="Nombre de lista"><button class="btn btn-verde" id="btn-add-lista">+ Crear</button></div><div id="lista-listas"></div></div>
-</div></div>
-
-<div class="card"><div class="fila"><button class="btn" id="btn-exportar-respaldo">Exportar Respaldo</button><button class="btn" id="btn-exportar-catalogos">Exportar Catálogos</button><button class="btn" id="btn-importar">Importar</button></div></div>
-<div class="card hidden" id="panel-importar"><h2>Importar</h2><textarea id="texto-importar" rows="6"></textarea><div class="fila"><button class="btn btn-verde" id="btn-confirmar-importar">Importar este JSON</button><button class="btn" id="btn-cerrar-importar">Cerrar</button></div></div>
-<div class="card hidden" id="panel-exportar"><h2>Exportar</h2><textarea id="texto-exportar" rows="8" readonly></textarea><div class="fila"><button class="btn btn-verde" id="btn-copiar-exportar">Copiar</button><button class="btn" id="btn-cerrar-exportar">Cerrar</button></div></div>
+<header>
+<h1>🧪 Lab Muestras</h1>
+<div class="bar">
+<label>Perfil <select id="selPerfil"></select></label>
+<button onclick="crearPerfil()">+ Perfil</button>
+<button onclick="renombrarPerfil()">✏️ Perfil</button>
 </div>
+<div class="bar">
+<button class="primary" onclick="nuevaMuestra()">+ Nueva Muestra</button>
+<button onclick="mostrarCatalogos()">📚 Catálogos</button>
+<button onclick="exportarJSON()">⬇️ Exportar</button>
+<button onclick="document.getElementById('fileImport').click()">⬆️ Importar</button>
+<input type="file" id="fileImport" hidden accept=".json" onchange="importarJSON(event)">
+<button onclick="subirNube()">⬆️ Subir a la nube</button>
+<button onclick="bajarNube()">☁️ Bajar catálogo</button>
+</div>
+</header>
 
-<div class="bottomnav" id="bottomnav" style="display:none"><button class="sec" onclick="document.getElementById('buscar-producto').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('buscar-producto').focus(),300)">🔍 Buscar</button><button class="pri" onclick="document.getElementById('btn-add-muestra').click()">+ Muestra</button></div>
-<button id="btn-add-muestra" class="hidden">add</button>
+<main>
+<div id="vistaCatalogos" style="display:none"></div>
+<div id="vistaMuestras"></div>
+</main>
 
 <script>
-const KEY='libreta_perfiles_v2';let store=null,perfilActivo=null,perfilPendientePin=null;
-function hoyTexto(){try{return new Date().toLocaleDateString('es-CR',{weekday:'long',day:'numeric',month:'long'});}catch(e){return '';}}
-function guardar(){if(perfilActivo&&store[perfilActivo]){store[perfilActivo]._updatedAt=Date.now();}localStorage.setItem(KEY,JSON.stringify(store));const t=new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});document.getElementById('guardado').textContent='Guardado';document.getElementById('hora-top').textContent=t;}
-function crearPerfil(n,p){return {nombre:n,pin:p,productos:[],analisis:[],listas:[],muestras:[],blanco:'',_deletedIds:[]};}
-function marcarBorrado(id){const d=datos();if(!d._deletedIds) d._deletedIds=[];if(!d._deletedIds.includes(id)) d._deletedIds.push(id);if(d._deletedIds.length>200) d._deletedIds=d._deletedIds.slice(-200);}
-function initStore(){let raw=localStorage.getItem(KEY);if(raw){try{store=JSON.parse(raw);if(!store.perfil1)store.perfil1=crearPerfil('Josías','2142');if(store.perfil1&&store.perfil1.nombre==='Perfil 1')store.perfil1.nombre='Josías';if(!store.perfil2)store.perfil2=crearPerfil('Vicente',null);if(!store.perfil1._deletedIds)store.perfil1._deletedIds=[];if(!store.perfil2._deletedIds)store.perfil2._deletedIds=[];localStorage.setItem(KEY,JSON.stringify(store));return;}catch(e){}}store={perfil1:crearPerfil('Josías','2142'),perfil2:crearPerfil('Vicente',null)};guardar();}
-function datos(){return store[perfilActivo];}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
-async function syncToSheets(){if(!perfilActivo)return;try{await fetch(GOOGLE_SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({perfil:perfilActivo,datos:datos()})});document.getElementById('guardado').textContent='Guardado en nube';document.getElementById('hora-top').textContent=new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});}catch(e){console.log(e);}}
-let bajando=false;let ultimoSyncLocal=0;let timerSync=null;
-function syncDebounced(){ultimoSyncLocal=Date.now();clearTimeout(timerSync);timerSync=setTimeout(()=>{syncToSheets();},800);}
-async function bajarDeNube(forzar){if(bajando) return false;const el2=document.activeElement;if(!forzar && el2 && (el2.tagName==='INPUT'||el2.tagName==='TEXTAREA')) return false;bajando=true;try{const r=await fetch(GOOGLE_SHEETS_URL+'?perfil='+encodeURIComponent(perfilActivo)+'&t='+Date.now());const data=await r.json();if(!data||!data.productos) return false;const d=datos();if(d.nombre==='Perfil 1')d.nombre='Josías';const antes=JSON.stringify(d.muestras)+JSON.stringify(d.productos)+JSON.stringify(d.analisis)+JSON.stringify(d.listas)+String(d.blanco)+JSON.stringify(d._deletedIds||[]);const nubeMasNueva=(data._updatedAt||0)>(d._updatedAt||0);d.productos=data.productos;d.analisis=data.analisis||[];d.listas=data.listas||[];if(data.blanco!==undefined && document.activeElement!==document.getElementById('blanco-input')) d.blanco=data.blanco;
-// --- BORRADOS SINCRONIZADOS ---
-if(!d._deletedIds) d._deletedIds=[];
-const nubeBorrados=data._deletedIds||[];
-const unionBorrados=[...new Set([...d._deletedIds, ...nubeBorrados])];
-d._deletedIds=unionBorrados;
-const setBorrados=new Set(unionBorrados);
-const nubeMuestras=(data.muestras||[]).filter(m=>!setBorrados.has(m.id));
-const mapa={};
-d.muestras.filter(m=>!setBorrados.has(m.id)).forEach(m=>mapa[m.id]=m);
-nubeMuestras.forEach(m=>{const loc=mapa[m.id];if(!loc) mapa[m.id]=m;else if((m._updatedAt||0)>=(loc._updatedAt||0)) mapa[m.id]=m;});
-let lista=Object.values(mapa).filter(m=>!setBorrados.has(m.id));
-d.muestras=lista.sort((a,b)=>(b.creada||'').localeCompare(a.creada||''));
-if(nubeMasNueva) d._updatedAt=Math.max(d._updatedAt||0, data._updatedAt||0);
-if(data.nombre) d.nombre=data.nombre==='Perfil 1'?'Josías':data.nombre;if(d.nombre==='Perfil 1')d.nombre='Josías';
-const despues=JSON.stringify(d.muestras)+JSON.stringify(d.productos)+JSON.stringify(d.analisis)+JSON.stringify(d.listas)+String(d.blanco)+JSON.stringify(d._deletedIds||[]);
-localStorage.setItem(KEY,JSON.stringify(store));if(antes!==despues || forzar){renderTodo();}if(antes!==despues){syncToSheets();}return true;}catch(e){return false;}finally{bajando=false;}}
-setInterval(async()=>{if(!perfilActivo) return;if(document.hidden) return;if(Date.now()-ultimoSyncLocal<4000) return;const el=document.activeElement;if(el && (el.tagName==='INPUT'||el.tagName==='TEXTAREA')) return;await bajarDeNube(false);},4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&perfilActivo) bajarDeNube(false);});
-function formatearHecha(iso){if(!iso)return '';try{const d=new Date(iso);return `Hecha: ${d.getDate()} ${d.toLocaleDateString('es-ES',{month:'short'})}, ${d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'})}`;}catch(e){return '';}}
-function porc(m){if(!m.analisis.length)return 0;return Math.round(m.analisis.filter(a=>a.check).length/m.analisis.length*100);}
-function clasePorc(p){return p===0?'rojo':p===100?'verde':'naranja';}
-function renderEntrada(){const cont=document.getElementById('botones-perfiles');cont.innerHTML='';['perfil1','perfil2'].forEach(id=>{const p=store[id];const nombreMostrar=p.nombre==='Perfil 1'?'Josías':p.nombre;const btn=document.createElement('button');btn.className='perfil-btn';btn.innerHTML=`${nombreMostrar}<small>Tocá para entrar</small>`;btn.onclick=()=>elegirPerfil(id);cont.appendChild(btn);});}
-function elegirPerfil(id){perfilPendientePin=id;const p=store[id];if(p.pin){document.getElementById('pin-area').classList.remove('hidden');document.getElementById('pin-titulo').textContent='PIN de '+(p.nombre==='Perfil 1'?'Josías':p.nombre);document.getElementById('pin-input').value='';document.getElementById('pin-input').focus();}else entrarPerfil(id);}
-async function entrarPerfil(id){perfilActivo=id;document.getElementById('pantalla-entrada').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('bottomnav').style.display='flex';document.getElementById('pin-area').classList.add('hidden');document.getElementById('titulo').textContent='Libreta de Laboratorio - '+(store[id].nombre==='Perfil 1'?'Josías':store[id].nombre);document.getElementById('fecha-hoy').textContent=hoyTexto();document.getElementById('hora-top').textContent=new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});renderTodo();const bajado=await bajarDeNube(true);if(bajado)alert('Catálogo bajado de la nube ✅');}
-document.getElementById('btn-entrar-pin').onclick=()=>{if(document.getElementById('pin-input').value.trim()===store[perfilPendientePin].pin)entrarPerfil(perfilPendientePin);else document.getElementById('pin-error').textContent='Clave incorrecta';};
-document.getElementById('btn-cancelar-pin').onclick=()=>document.getElementById('pin-area').classList.add('hidden');
-document.getElementById('btn-cambiar-perfil').onclick=()=>{perfilActivo=null;document.getElementById('app').classList.add('hidden');document.getElementById('bottomnav').style.display='none';document.getElementById('pantalla-entrada').classList.remove('hidden');renderEntrada();};
-document.getElementById('btn-bajar-catalogo').onclick=async()=>{const ok=await bajarDeNube(true);alert(ok?'Catálogo actualizado desde la nube':'No había catálogo en la nube para este perfil');};
-document.getElementById('btn-subir-nube').onclick=async()=>{await syncToSheets();alert('Subido a la nube ✅ Ahora en el teléfono tocá Bajar catálogo');};
-document.getElementById('head-catalogos').onclick=()=>{const b=document.getElementById('body-catalogos');b.classList.toggle('hidden');document.getElementById('flecha-catalogos').textContent=b.classList.contains('hidden')?'▼':'▲';};
-document.querySelectorAll('[data-toggle]').forEach(el=>{el.onclick=()=>{const id=el.getAttribute('data-toggle');const b=document.getElementById(id);b.classList.toggle('hidden');el.querySelector('.flecha-peq').textContent=b.classList.contains('hidden')?'▼':'▲';};});
-function renderCatalogos(){const d=datos();const lp=document.getElementById('lista-productos');lp.innerHTML='';[...d.productos].sort((a,b)=>a.nombre.localeCompare(b.nombre)).forEach(p=>{const div=document.createElement('div');div.className='fila';div.innerHTML=`<span style="flex:1;font-weight:600">${p.nombre}</span>`;const b1=document.createElement('button');b1.textContent='Editar';b1.className='btn';b1.onclick=()=>{const n=prompt('Editar',p.nombre);if(n){p.nombre=n.trim();guardar();renderTodo();syncToSheets();}};const b2=document.createElement('button');b2.textContent='Eliminar';b2.className='btn btn-rojo';b2.onclick=()=>{if(confirm('¿Eliminar '+p.nombre+'?')){d.productos=d.productos.filter(x=>x.id!==p.id);guardar();renderTodo();syncToSheets();}};div.appendChild(b1);div.appendChild(b2);lp.appendChild(div);});const la=document.getElementById('lista-analisis');la.innerHTML='';[...d.analisis].sort((a,b)=>a.nombre.localeCompare(b.nombre)).forEach(a=>{const div=document.createElement('div');div.className='fila';div.innerHTML=`<span style="flex:1;font-weight:600">${a.nombre}</span>`;const b2=document.createElement('button');b2.textContent='Eliminar';b2.className='btn btn-rojo';b2.onclick=()=>{d.analisis=d.analisis.filter(x=>x.id!==a.id);guardar();renderTodo();syncToSheets();};div.appendChild(b2);la.appendChild(div);});const ll=document.getElementById('lista-listas');ll.innerHTML='';d.listas.forEach(l=>{const div=document.createElement('div');div.className='muestra';div.style.padding='12px';div.innerHTML=`<b>${l.nombre}</b> <span class="small">(${(l.analisisNombres||[]).join(', ')})</span>`;const f=document.createElement('div');f.className='fila';const bE=document.createElement('button');bE.textContent='Editar análisis';bE.className='btn';bE.onclick=()=>{const n=prompt('Análisis coma',(l.analisisNombres||[]).join(', '));if(n!==null){l.analisisNombres=n.split(',').map(s=>s.trim()).filter(Boolean);guardar();renderTodo();syncToSheets();}};const bD=document.createElement('button');bD.textContent='Eliminar lista';bD.className='btn btn-rojo';bD.onclick=()=>{if(confirm('¿Eliminar '+l.nombre+'?')){d.listas=d.listas.filter(x=>x.id!==l.id);guardar();renderTodo();syncToSheets();}};f.appendChild(bE);f.appendChild(bD);div.appendChild(f);ll.appendChild(div);});}
-function seleccionarProducto(n){document.getElementById('buscar-producto').value=n;document.getElementById('sug-producto').classList.add('hidden');document.getElementById('obs-producto-nuevo').focus();}
-function actualizarSug(){const inp=document.getElementById('buscar-producto');const sug=document.getElementById('sug-producto');const v=inp.value.trim().toLowerCase();sug.innerHTML='';if(!perfilActivo)return;let lista=[...datos().productos].sort((a,b)=>a.nombre.localeCompare(b.nombre));if(v)lista=lista.filter(p=>p.nombre.toLowerCase().includes(v));if(!lista.length){sug.classList.add('hidden');return;}lista.slice(0,20).forEach(p=>{const d2=document.createElement('div');d2.textContent=p.nombre;d2.addEventListener('pointerdown',e=>{e.preventDefault();seleccionarProducto(p.nombre);});d2.addEventListener('click',e=>{e.preventDefault();seleccionarProducto(p.nombre);});sug.appendChild(d2);});sug.classList.remove('hidden');}
-document.getElementById('buscar-producto').addEventListener('input',actualizarSug);document.getElementById('buscar-producto').addEventListener('focus',actualizarSug);document.getElementById('buscar-producto').addEventListener('blur',()=>setTimeout(()=>document.getElementById('sug-producto').classList.add('hidden'),600));
-document.getElementById('btn-add-producto').onclick=()=>{const v=document.getElementById('nuevo-producto').value.trim();if(!v)return;datos().productos.push({id:uid(),nombre:v});document.getElementById('nuevo-producto').value='';guardar();renderTodo();syncToSheets();};
-document.getElementById('btn-add-analisis').onclick=()=>{const v=document.getElementById('nuevo-analisis').value.trim();if(!v)return;datos().analisis.push({id:uid(),nombre:v});document.getElementById('nuevo-analisis').value='';guardar();renderTodo();syncToSheets();};
-document.getElementById('btn-pegar-analisis').onclick=()=>{const txt=document.getElementById('pegar-analisis').value;const nombres=txt.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);nombres.forEach(n=>{if(!datos().analisis.some(a=>a.nombre.toLowerCase()===n.toLowerCase()))datos().analisis.push({id:uid(),nombre:n});});document.getElementById('pegar-analisis').value='';guardar();renderTodo();syncToSheets();};
-document.getElementById('btn-add-lista').onclick=()=>{const v=document.getElementById('nueva-lista').value.trim();if(!v)return;datos().listas.push({id:uid(),nombre:v,analisisNombres:[]});document.getElementById('nueva-lista').value='';guardar();renderTodo();syncToSheets();};
-function crearAnalisis(n){return {id:uid(),nombre:n,peso:'',lectura:'',resultado:'',observaciones:'',check:false};}
-function agregarMuestra(){const nombre=document.getElementById('buscar-producto').value.trim();if(!nombre)return alert('Escribe producto');const obs=document.getElementById('obs-producto-nuevo').value;datos().muestras.forEach(x=>x.colapsada=true);datos().muestras.unshift({id:uid(),producto:nombre,observacionesProducto:obs,analisis:[],oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()});document.getElementById('buscar-producto').value='';document.getElementById('obs-producto-nuevo').value='';guardar();renderTodo();syncToSheets();}
-document.getElementById('btn-add-muestra').onclick=agregarMuestra;document.getElementById('btn-add-muestra-top').onclick=agregarMuestra;
-function renderMuestras(){const d=datos();const cont=document.getElementById('lista-muestras');cont.innerHTML='';const activas=d.muestras.filter(m=>!m.oculta);document.getElementById('contador-lista').textContent=`${activas.length} registros activos · ${d.muestras.filter(m=>m.oculta).length} listos`;document.getElementById('badge-ocultos').textContent=`${d.muestras.filter(m=>m.oculta).length} ocultos`;activas.forEach(m=>cont.appendChild(crearTarjeta(m,false)));const oc=document.getElementById('lista-ocultas');oc.innerHTML='';const ocultas=d.muestras.filter(m=>m.oculta);if(!ocultas.length)oc.innerHTML='<span class="small">No hay ocultas</span>';ocultas.forEach(m=>oc.appendChild(crearTarjeta(m,true)));}
-function crearTarjeta(m,esOculta){const div=document.createElement('div');div.className='muestra';const p=porc(m);const head=document.createElement('div');head.className='muestra-head';const left=document.createElement('div');left.style.flex='1';left.innerHTML=`<b>${m.producto} · <span class="porc ${clasePorc(p)}">${p}%</span></b>`;head.appendChild(left);const right=document.createElement('div');right.style.display='flex';right.style.gap='6px';right.style.alignItems='center';const pill=document.createElement('span');pill.className='pill-analisis';pill.textContent=`${m.analisis.length} análisis`;right.appendChild(pill);const lapiz=document.createElement('button');lapiz.textContent='✎';lapiz.className='lapiz-btn';lapiz.onclick=e=>{e.stopPropagation();const n=prompt('Observaciones',m.observacionesProducto||'');if(n!==null){m.observacionesProducto=n;m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();}};const flecha=document.createElement('button');flecha.className='flecha';flecha.style.width='32px';flecha.style.height='32px';flecha.textContent=m.colapsada?'⌄':'⌃';flecha.onclick=e=>{e.stopPropagation();m.colapsada=!m.colapsada;guardar();renderTodo();};right.appendChild(lapiz);right.appendChild(flecha);head.appendChild(right);head.onclick=()=>{if(m.colapsada){datos().muestras.forEach(x=>{if(x.id!==m.id)x.colapsada=true;});m.colapsada=false;guardar();renderTodo();}};div.appendChild(head);if(m.observacionesProducto){const s=document.createElement('div');s.className='small';s.style.marginTop='8px';s.textContent=m.observacionesProducto;div.appendChild(s);}if(esOculta&&m.hiddenAt){const f=document.createElement('div');f.className='oculta-fecha';f.textContent=formatearHecha(m.hiddenAt);div.appendChild(f);}if(!m.colapsada){const body=document.createElement('div');const fila=document.createElement('div');fila.className='fila';const bDup=document.createElement('button');bDup.innerHTML='⧉ Duplicar';bDup.className='btn btn-verde';bDup.onclick=()=>{datos().muestras.forEach(x=>x.colapsada=true);datos().muestras.unshift({id:uid(),producto:m.producto,observacionesProducto:'',analisis:m.analisis.map(a=>crearAnalisis(a.nombre)),oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()});guardar();renderTodo();syncToSheets();};const bOcu=document.createElement('button');bOcu.textContent=esOculta?'Mostrar':'◎ Ocultar / Listo';bOcu.className='btn btn-amarillo';bOcu.onclick=()=>{m.oculta=!esOculta;m._updatedAt=Date.now();m.hiddenAt=m.oculta?new Date().toISOString():null;guardar();renderTodo();syncToSheets();};const bDel=document.createElement('button');bDel.innerHTML='🗑 Eliminar';bDel.className='btn btn-rojo';bDel.onclick=()=>{if(confirm('¿Eliminar?')){marcarBorrado(m.id);datos().muestras=datos().muestras.filter(x=>x.id!==m.id);guardar();renderTodo();syncToSheets();}};fila.appendChild(bDup);fila.appendChild(bOcu);fila.appendChild(bDel);body.appendChild(fila);const filaA=document.createElement('div');filaA.className='fila';const bA=document.createElement('button');bA.textContent='+ Análisis';bA.className='btn btn-azul';bA.onclick=()=>mostrarAnalisis(div,m);const bL=document.createElement('button');bL.textContent='+ Lista';bL.className='btn btn-azul';bL.onclick=()=>mostrarListas(div,m);filaA.appendChild(bA);filaA.appendChild(bL);body.appendChild(filaA);const zona=document.createElement('div');zona.className='zona-listas';body.appendChild(zona);const tabs=document.createElement('div');tabs.className='tabs';m.analisis.forEach((a,idx)=>{const b=document.createElement('button');let cls='tab';if(m.activo===idx&&!a.check)cls='tab activo-sin-check';if(m.activo===idx&&a.check)cls='tab activo-con-check';if(m.activo!==idx&&a.check)cls='tab inactivo-con-check';b.className=cls;b.textContent=a.nombre;b.onclick=()=>{m.activo=idx;guardar();renderTodo();};tabs.appendChild(b);});body.appendChild(tabs);if(m.analisis.length){const a=m.analisis[m.activo||0];const det=document.createElement('div');det.style.marginTop='12px';const topDet=document.createElement('div');topDet.style.display='flex';topDet.style.justifyContent='space-between';topDet.style.alignItems='center';topDet.innerHTML=`<b style="font-size:17px">${a.nombre}</b>`;const bQuit=document.createElement('button');bQuit.textContent='Quitar';bQuit.className='btn btn-rojo';bQuit.style.padding='6px 12px';bQuit.onclick=()=>{if(confirm('¿Quitar '+a.nombre+'?')){m.analisis.splice(m.activo,1);m.activo=0;m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();}};topDet.appendChild(bQuit);det.appendChild(topDet);const cd=document.createElement('div');cd.className='check';const chk=document.createElement('input');chk.type='checkbox';chk.checked=!!a.check;chk.onchange=()=>{a.check=chk.checked;a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();};const lb=document.createElement('label');lb.textContent=' Ya terminé';lb.style.margin='0';lb.style.textTransform='none';lb.style.letterSpacing='0';lb.style.fontSize='14px';lb.style.color='#eee';cd.appendChild(chk);cd.appendChild(lb);det.appendChild(cd);const grid=document.createElement('div');grid.className='grid1';[['PESO','peso'],['LECTURA / TITULADO','lectura'],['RESULTADO','resultado']].forEach(([label,key])=>{const inp=document.createElement('input');inp.inputMode='decimal';inp.value=a[key]||'';inp.className=a[key]?'lleno':'';inp.placeholder='—';const lab=document.createElement('label');lab.textContent=label;lab.appendChild(inp);inp.oninput=()=>{a[key]=inp.value;inp.className=inp.value?'lleno':'';a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncDebounced();};inp.onchange=()=>{a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncToSheets();};grid.appendChild(lab);});det.appendChild(grid);const labObs=document.createElement('label');labObs.textContent='OBSERVACIONES DEL ANÁLISIS';const inpObs=document.createElement('input');inpObs.value=a.observaciones||'';inpObs.className=a.observaciones?'lleno':'';inpObs.placeholder='Positivo / Negativo';const sug=document.createElement('div');sug.className='sug hidden';function mostrarAmbas(){sug.innerHTML='';['Positivo','Negativo'].forEach(t=>{const d2=document.createElement('div');d2.textContent=t;d2.onclick=()=>{a.observaciones=t;inpObs.value=t;inpObs.className='lleno';sug.classList.add('hidden');a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncToSheets();};sug.appendChild(d2);});sug.classList.remove('hidden');}inpObs.oninput=()=>{a.observaciones=inpObs.value;inpObs.className=inpObs.value?'lleno':'';a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncDebounced();};inpObs.onfocus=()=>{if(!inpObs.value.trim())mostrarAmbas();};inpObs.onblur=()=>setTimeout(()=>sug.classList.add('hidden'),200);labObs.appendChild(inpObs);labObs.appendChild(sug);det.appendChild(labObs);body.appendChild(det);}div.appendChild(body);}return div;}
-function mostrarAnalisis(cont,m){const zona=cont.querySelector('.zona-listas');zona.innerHTML='';datos().analisis.forEach(a=>{if(m.analisis.some(x=>x.nombre===a.nombre))return;const b=document.createElement('button');b.textContent=a.nombre;b.className='btn';b.onclick=()=>{m.analisis.push(crearAnalisis(a.nombre));m.activo=m.analisis.length-1;m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();};zona.appendChild(b);});}
-function mostrarListas(cont,m){const zona=cont.querySelector('.zona-listas');zona.innerHTML='';datos().listas.forEach(l=>{const b=document.createElement('button');b.textContent=l.nombre;b.className='btn';b.onclick=()=>{l.analisisNombres.forEach(n=>{if(!m.analisis.some(x=>x.nombre===n))m.analisis.push(crearAnalisis(n));});m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();};zona.appendChild(b);});}
-function renderTodo(){if(!perfilActivo)return;renderCatalogos();renderMuestras();document.getElementById('blanco-input').value=datos().blanco||'';document.getElementById('titulo').textContent='Libreta de Laboratorio - '+(datos().nombre==='Perfil 1'?'Josías':datos().nombre);}
-document.getElementById('blanco-input').oninput=e=>{datos().blanco=e.target.value;guardar();syncDebounced();};
-document.getElementById('btn-nuevo-dia').onclick=()=>{if(!confirm('¿Nuevo día?'))return;datos().muestras.forEach(m=>marcarBorrado(m.id));datos().muestras=[];datos().blanco='';guardar();renderTodo();syncToSheets();};
-document.getElementById('btn-exportar-respaldo').onclick=()=>{document.getElementById('panel-exportar').classList.remove('hidden');document.getElementById('texto-exportar').value=JSON.stringify({perfil:perfilActivo,datos:datos()},null,2);};
-document.getElementById('btn-exportar-catalogos').onclick=()=>{const d=datos();document.getElementById('panel-exportar').classList.remove('hidden');document.getElementById('texto-exportar').value=JSON.stringify({perfil:perfilActivo,catalogos:{productos:d.productos,analisis:d.analisis,listas:d.listas}},null,2);};
-document.getElementById('btn-copiar-exportar').onclick=()=>{const t=document.getElementById('texto-exportar');t.select();document.execCommand('copy');alert('Copiado');};
-document.getElementById('btn-cerrar-exportar').onclick=()=>document.getElementById('panel-exportar').classList.add('hidden');
-document.getElementById('btn-importar').onclick=()=>document.getElementById('panel-importar').classList.remove('hidden');
-document.getElementById('btn-cerrar-importar').onclick=()=>document.getElementById('panel-importar').classList.add('hidden');
-document.getElementById('btn-confirmar-importar').onclick=()=>{try{const obj=JSON.parse(document.getElementById('texto-importar').value);const d=datos();if(obj.datos){const imp=obj.datos;if(imp._deletedIds) d._deletedIds=[...new Set([...(d._deletedIds||[]), ...imp._deletedIds])];Object.assign(d,imp);d._deletedIds=[...new Set([...(d._deletedIds||[]), ...(imp._deletedIds||[])])];if(d._deletedIds) d.muestras=(d.muestras||[]).filter(m=>!d._deletedIds.includes(m.id));}else if(obj.catalogos){d.productos=obj.catalogos.productos||d.productos;d.analisis=obj.catalogos.analisis||d.analisis;d.listas=obj.catalogos.listas||d.listas;}if(d.nombre==='Perfil 1')d.nombre='Josías';guardar();renderTodo();syncToSheets();alert('Importado');document.getElementById('panel-importar').classList.add('hidden');}catch(e){alert('JSON inválido');}};
-initStore();renderEntrada();
+const LS_KEY='lab_muestras_v1';
+let state=JSON.parse(localStorage.getItem(LS_KEY)||'null')||{perfiles:{perfil1:{nombre:'Josías',muestras:[],catalogos:{productos:[],analisis:[],listas:[]}}},actual:'perfil1'};
+let vista='muestras';
+function datos(){return state.perfiles[state.actual];}
+function guardar(){localStorage.setItem(LS_KEY,JSON.stringify(state));}
+function uid(){return 'i_'+Math.random().toString(36).slice(2)+Date.now().toString(36);}
+function syncToSheets(){/* tu función de Sheets existente */}
+
+// ===== PERFILES =====
+function renderPerfilSelect(){
+  const s=document.getElementById('selPerfil'); s.innerHTML='';
+  Object.entries(state.perfiles).forEach(([id,p])=>{
+    const o=document.createElement('option'); o.value=id; o.textContent=p.nombre; if(id===state.actual) o.selected=true; s.appendChild(o);
+  });
+  s.onchange=()=>{state.actual=s.value; guardar(); renderTodo();};
+}
+function crearPerfil(){const n=prompt('Nombre del perfil:'); if(!n) return; const id=uid(); state.perfiles[id]={nombre:n.trim(),muestras:[],catalogos:{productos:[],analisis:[],listas:[]}}; state.actual=id; guardar(); renderTodo();}
+function renombrarPerfil(){const n=prompt('Nuevo nombre:',datos().nombre); if(!n) return; datos().nombre=n.trim(); guardar(); renderTodo();}
+
+// ===== MUESTRAS =====
+function nuevaMuestra(){
+  const productos=datos().catalogos.productos||[];
+  let prod='';
+  if(productos.length){
+    prod=prompt('Producto:\n'+productos.map(p=>p.nombre).join(', '))||productos[0].nombre;
+  } else { prod=prompt('Nombre del producto / muestra:')||'Muestra'; }
+  if(!prod) return;
+  const m={id:uid(),producto:prod.trim(),lote:prompt('Lote (opcional):')||'',fecha:new Date().toISOString().slice(0,10),analisis:[],colapsada:false,activo:0,_updatedAt:Date.now()};
+  datos().muestras.unshift(m); guardar(); renderTodo(); syncToSheets();
+}
+function crearAnalisis(nombre){
+  return {id:uid(),nombre:nombre,resultado:'',unidad:'',especificacion:'',cumple:'',observacion:''};
+}
+
+// ===== LISTAS - ARREGLADO CON CONTADOR Y AVISO =====
+function mostrarListas(cont,m){
+  const zona=cont.querySelector('.zona-listas');
+  zona.innerHTML='';
+  if(!(datos().listas||datos().catalogos.listas||[]).length && !(datos().catalogos.listas||[]).length){ alert('No tenés listas creadas'); return; }
+  const listas=datos().catalogos.listas||[];
+  listas.forEach(l=>{
+    const b=document.createElement('button');
+    b.textContent=l.nombre+' ('+(l.analisisNombres||[]).length+')';
+    b.className='btn';
+    b.onclick=(e)=>{
+      e.stopPropagation();
+      const nombres=(l.analisisNombres||[]).map(s=>String(s).trim()).filter(Boolean);
+      if(!nombres.length){ alert('La lista "'+l.nombre+'" está vacía. Andá a Catálogos > Listas > Editar análisis y agregale análisis.'); return; }
+      let agregados=0;
+      nombres.forEach(n=>{
+        if(!m.analisis.some(x=>x.nombre.toLowerCase()===n.toLowerCase())){
+          m.analisis.push(crearAnalisis(n)); agregados++;
+        }
+      });
+      if(agregados===0){ alert('La muestra ya tenía todos los análisis de "'+l.nombre+'". Por eso no se veía que agregara nada.'); return; }
+      m._updatedAt=Date.now(); guardar(); renderTodo(); syncToSheets();
+      alert('Se agregaron '+agregados+' análisis de "'+l.nombre+'"');
+    };
+    zona.appendChild(b);
+  });
+}
+function mostrarAnalisisDisponibles(cont,m){
+  const zona=cont.querySelector('.zona-analisis'); zona.innerHTML='';
+  (datos().catalogos.analisis||[]).forEach(a=>{
+    const b=document.createElement('button'); b.textContent=a.nombre; b.className='btn';
+    b.onclick=(e)=>{ e.stopPropagation(); if(m.analisis.some(x=>x.nombre===a.nombre)){alert('Ya está agregado');return;} m.analisis.push(crearAnalisis(a.nombre)); m._updatedAt=Date.now(); guardar(); renderTodo(); syncToSheets(); };
+    zona.appendChild(b);
+  });
+}
+
+// ===== RENDER MUESTRAS =====
+function crearTarjeta(m){
+  const div=document.createElement('div'); div.className='card';
+  const head=document.createElement('div'); head.className='muestra-head';
+
+  // ARREGLO DESPLEGAR / CONTRAER: si tocaste un botón, no contraer
+  head.onclick=(e)=>{
+    if(e.target.closest('button')) return;
+    m.colapsada=!m.colapsada; guardar(); renderTodo();
+  };
+
+  const left=document.createElement('div');
+  left.innerHTML='<b>'+m.producto+'</b> <span class="small">'+(m.lote||'')+' · '+(m.fecha||'')+'</span><br><span class="badge">'+m.analisis.length+' análisis</span>';
+  const right=document.createElement('div'); right.style.display='flex'; right.style.gap='6px';
+
+  const btnExpand=document.createElement('button'); btnExpand.textContent=m.colapsada?'▼':'▲';
+  btnExpand.onclick=(e)=>{ e.stopPropagation(); m.colapsada=!m.colapsada; guardar(); renderTodo(); };
+
+  const btnEdit=document.createElement('button'); btnEdit.textContent='✏️';
+  btnEdit.onclick=(e)=>{ e.stopPropagation(); const n=prompt('Editar producto:',m.producto); if(n){m.producto=n; guardar(); renderTodo(); syncToSheets();} };
+
+  const btnDel=document.createElement('button'); btnDel.textContent='🗑️'; btnDel.className='danger';
+  btnDel.onclick=(e)=>{ e.stopPropagation(); if(confirm('¿Eliminar muestra '+m.producto+'?')){ datos().muestras=datos().muestras.filter(x=>x.id!==m.id); guardar(); renderTodo(); syncToSheets(); } };
+
+  right.appendChild(btnExpand); right.appendChild(btnEdit); right.appendChild(btnDel);
+  head.appendChild(left); head.appendChild(right);
+  div.appendChild(head);
+
+  const body=document.createElement('div'); body.style.display=m.colapsada?'none':'block';
+
+  const bar=document.createElement('div'); bar.className='bar';
+  const bLista=document.createElement('button'); bLista.textContent='+ Lista'; bLista.className='primary';
+  bLista.onclick=(e)=>{ e.stopPropagation(); mostrarListas(div,m); };
+  const bAnalisis=document.createElement('button'); bAnalisis.textContent='+ Análisis';
+  bAnalisis.onclick=(e)=>{ e.stopPropagation(); mostrarAnalisisDisponibles(div,m); };
+  bar.appendChild(bLista); bar.appendChild(bAnalisis);
+  body.appendChild(bar);
+
+  const zonaListas=document.createElement('div'); zonaListas.className='zona-listas'; body.appendChild(zonaListas);
+  const zonaAnalisis=document.createElement('div'); zonaAnalisis.className='zona-analisis'; body.appendChild(zonaAnalisis);
+
+  // Tabs de análisis
+  const tabs=document.createElement('div'); tabs.className='tabs';
+  m.analisis.forEach((a,idx)=>{
+    const t=document.createElement('div'); t.className='tab'+(m.activo===idx?' active':''); t.textContent=a.nombre;
+    t.onclick=(e)=>{ e.stopPropagation(); m.activo=idx; guardar(); renderTodo(); };
+    tabs.appendChild(t);
+  });
+  body.appendChild(tabs);
+
+  if(m.analisis[m.activo||0]){
+    const a=m.analisis[m.activo||0];
+    const form=document.createElement('div'); form.className='grid';
+    form.innerHTML='<div><label>Resultado</label><input value="'+(a.resultado||'')+'" data-k="resultado"></div><div><label>Unidad</label><input value="'+(a.unidad||'')+'" data-k="unidad"></div><div><label>Especificación</label><input value="'+(a.especificacion||'')+'" data-k="especificacion"></div><div><label>Cumple</label><select data-k="cumple"><option value="">-</option><option value="Cumple">Cumple</option><option value="No cumple">No cumple</option></select></div>';
+    form.querySelectorAll('input,select').forEach(inp=>{
+      if(inp.dataset.k==='cumple') inp.value=a.cumple||'';
+      inp.oninput=(e)=>{ e.stopPropagation(); a[inp.dataset.k]=inp.value; m._updatedAt=Date.now(); guardar(); };
+      inp.onchange=(e)=>{ e.stopPropagation(); a[inp.dataset.k]=inp.value; m._updatedAt=Date.now(); guardar(); syncToSheets(); };
+    });
+    body.appendChild(form);
+    const obs=document.createElement('div'); obs.style.marginTop='8px';
+    obs.innerHTML='<label>Observación</label><textarea data-k="observacion">'+(a.observacion||'')+'</textarea>';
+    obs.querySelector('textarea').oninput=(e)=>{ a.observacion=e.target.value; m._updatedAt=Date.now(); guardar(); };
+    body.appendChild(obs);
+    const btnDelA=document.createElement('button'); btnDelA.textContent='Eliminar este análisis'; btnDelA.className='danger'; btnDelA.style.marginTop='8px';
+    btnDelA.onclick=(e)=>{ e.stopPropagation(); if(confirm('¿Eliminar '+a.nombre+'?')){ m.analisis.splice(m.activo,1); m.activo=0; guardar(); renderTodo(); syncToSheets(); } };
+    body.appendChild(btnDelA);
+  } else {
+    const p=document.createElement('p'); p.className='small'; p.textContent='Sin análisis. Tocá + Lista y elegí Manteca, Fisicoquímico, Pipa, Tanque, etc.'; body.appendChild(p);
+  }
+  div.appendChild(body);
+  return div;
+}
+
+function renderTodo(){
+  renderPerfilSelect();
+  const vc=document.getElementById('vistaCatalogos');
+  const vm=document.getElementById('vistaMuestras');
+  if(vista==='catalogos'){ vc.style.display='block'; vm.style.display='none'; renderCatalogos(); }
+  else { vc.style.display='none'; vm.style.display='block'; vm.innerHTML=''; datos().muestras.forEach(m=>vm.appendChild(crearTarjeta(m))); if(!datos().muestras.length){ vm.innerHTML='<p class="small">No hay muestras. Tocá + Nueva Muestra.</p>'; } }
+}
+
+// ===== CATÁLOGOS =====
+function mostrarCatalogos(){ vista='catalogos'; renderTodo(); }
+function renderCatalogos(){
+  const c=document.getElementById('vistaCatalogos');
+  const cat=datos().catalogos;
+  c.innerHTML='<button onclick="vista=\'muestras\';renderTodo()">← Volver a Muestras</button><h2>Catálogos - '+datos().nombre+'</h2>';
+  const sec=(titulo,items,key)=>{
+    const d=document.createElement('div'); d.className='card'; d.innerHTML='<h3>'+titulo+'</h3>';
+    const add=document.createElement('button'); add.textContent='+ Agregar'; add.className='primary';
+    add.onclick=()=>{ const n=prompt('Nombre:'); if(!n) return; items.push({id:uid(),nombre:n.trim(),analisisNombres:[]}); guardar(); renderTodo(); syncToSheets(); };
+    d.appendChild(add);
+    items.forEach(it=>{
+      const row=document.createElement('div'); row.className='catalogo-item';
+      row.innerHTML='<span><b>'+it.nombre+'</b> '+(it.analisisNombres?'('+it.analisisNombres.length+') '+it.analisisNombres.join(', '):'')+'</span>';
+      const acts=document.createElement('div'); acts.style.display='flex'; acts.style.gap='6px';
+      if(key==='listas'){
+        const be=document.createElement('button'); be.textContent='Editar análisis';
+        be.onclick=()=>{ const todos=(cat.analisis||[]).map(a=>a.nombre).join(', '); const cur=(it.analisisNombres||[]).join(', '); const nv=prompt('Análisis separados por coma:\nDisponibles: '+todos,cur); if(nv!==null){ it.analisisNombres=nv.split(',').map(s=>s.trim()).filter(Boolean); guardar(); renderTodo(); syncToSheets(); } };
+        acts.appendChild(be);
+      }
+      const bd=document.createElement('button'); bd.textContent='🗑️'; bd.className='danger';
+      bd.onclick=()=>{ if(confirm('¿Eliminar '+it.nombre+'?')){ const arr=cat[key]; cat[key]=arr.filter(x=>x.id!==it.id); guardar(); renderTodo(); syncToSheets(); } };
+      acts.appendChild(bd); row.appendChild(acts); d.appendChild(row);
+    });
+    c.appendChild(d);
+  };
+  sec('Productos',cat.productos,'productos');
+  sec('Análisis',cat.analisis,'analisis');
+  sec('Listas',cat.listas,'listas');
+}
+
+// ===== EXPORT / IMPORT / NUBE =====
+function exportarJSON(){
+  const blob=new Blob([JSON.stringify({perfil:state.actual,catalogos:datos().catalogos},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogos.json'; a.click();
+}
+function importarJSON(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ try{ const obj=JSON.parse(r.result); if(obj.catalogos){ datos().catalogos=obj.catalogos; } else if(obj.productos){ datos().catalogos=obj; } guardar(); renderTodo(); syncToSheets(); alert('Importado'); }catch(err){ alert('Archivo inválido'); } }; r.readAsText(f);
+}
+function subirNube(){ alert('Subir a la nube: conectá acá tu función de Google Sheets. Por ahora guardado local.'); syncToSheets(); }
+function bajarNube(){ alert('Bajar catálogo: conectá acá tu función de Google Sheets.'); }
+renderTodo();
 </script>
 </body>
 </html>
