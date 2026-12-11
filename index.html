@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Libreta v8.9 EDITAR / VER</title>
+<title>Libreta v8.10 EDITAR / VER</title>
 <style>
 *{box-sizing:border-box} html{-webkit-tap-highlight-color:transparent} body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f1114;color:#eee;touch-action:manipulation} button{cursor:pointer;color:#eee;touch-action:manipulation} .wrap{max-width:900px;margin:0 auto;padding:14px} header{border-bottom:1px solid #333;padding:8px 0 8px;margin-bottom:12px} header h1{margin:0;text-align:center;font-size:18px;color:#fff;background:linear-gradient(135deg,#145a32,#1a9e4a);padding:8px 10px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px} .fila button{padding:10px 14px;border-radius:12px;border:1px solid #444;background:#24292f;font-size:15px;transition:transform .12s ease,background .15s ease,box-shadow .15s ease} .fila button:active{transform:scale(.96)} .card{background:#1e2227;border:1px solid #333;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:entrar .25s ease both} h2{margin:0 0 10px;font-size:20px;color:#fff} h3{margin:14px 0 8px;font-size:17px;color:#fff} input,textarea{width:100%;padding:12px;border:1px solid #444;border-radius:12px;font-size:16px;background:#2a2f36;color:#fff;transition:border-color .15s ease,box-shadow .15s ease} input:focus,textarea:focus{outline:none;border-color:#1a9e4a;box-shadow:0 0 0 3px rgba(26,158,74,.25)} input.lleno{ background:#2f4a6b;border-color:#5aa2ff} .btn{padding:10px 14px;border-radius:12px;border:1px solid #444;background:#24292f;font-size:15px;transition:transform .12s ease,filter .15s ease} .btn:active{transform:scale(.96);filter:brightness(1.15)} .btn-verde{background:#1e3a26;border-color:#2e7d46;color:#a8e6b8} .btn-rojo{background:#3a1f1f;border-color:#7a2e2e;color:#ffb3b3} .btn-azul{background:#1e2e44;border-color:#3a5a8a} .btn-chico{padding:7px 10px;font-size:13px;border-radius:999px} .muestra{border:1px solid #3a3f47;border-radius:16px;padding:12px;margin-bottom:12px;background:#1e2227;box-shadow:0 4px 14px rgba(0,0,0,.22);animation:entrar .25s ease both} .tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{padding:10px 12px;border-radius:999px;border:1px solid #444;background:#2a2f36;font-size:14px;color:#ddd;transition:transform .12s ease,background .15s ease} .tab:active{transform:scale(.95)} .tab.activo-sin-check{background:#ffe93d;color:#000;font-weight:800} .tab.activo-con-check{background:#1a9e4a;color:#ffb84d;font-weight:800} .tab.inactivo-con-check{background:#1a9e4a;color:#fff} .check{font-size:14px;margin-top:10px;display:flex;align-items:center;gap:8px;background:#24292f;border:1px solid #444;border-radius:10px;padding:8px 10px;width:fit-content} .check input{width:20px;height:20px;accent-color:#1a9e4a} .porc{font-weight:800} .porc.rojo{color:#ff6b6b} .porc.naranja{color:#ffb84d} .porc.verde{color:#4ade80} .sug{border:1px solid #444;border-radius:10px;background:#2a2f36;margin-top:4px;overflow:hidden} .sug div{padding:10px;cursor:pointer} .sug-prod{border:2px solid #ffe93d;border-radius:12px;background:#2a2f36;margin-top:4px;max-height:300px;overflow-y:auto;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:entrar .18s ease both} .sug-prod div{padding:16px 12px;font-size:18px;border-bottom:1px solid #444} .sug-prod div:active{background:#3a3f47} .oculta-fecha{font-size:12px;color:#aaa;margin-top:2px} .entrada{text-align:center;padding:30px 14px;animation:entrar .3s ease both} .perfil-btn{width:100%;max-width:420px;display:block;margin:14px auto;padding:22px;font-size:22px;border-radius:18px;border:2px solid #1a9e4a;background:#1e2227;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .12s ease,background .15s ease} .perfil-btn:active{transform:scale(.97);background:#2a2f36} .pin-box{max-width:320px;margin:16px auto;background:#1e2227;padding:16px;border-radius:16px;border:1px solid #333;box-shadow:0 8px 20px rgba(0,0,0,.3)} .hidden{display:none} .small{font-size:13px;color:#aaa} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px} @media(max-width:560px){.grid2{grid-template-columns:1fr}} .card-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer} .flecha{font-size:20px;background:#1e3a26;border:1px solid #2e7d46;border-radius:999px;width:44px;height:44px;color:#a8e6b8;transition:transform .25s ease,background .15s ease;display:flex;align-items:center;justify-content:center;flex-shrink:0} .flecha:active{transform:scale(.9)} .muestra-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;cursor:pointer;padding:4px 0;min-height:44px} .lapiz-btn{background:#2a2f36;border:1px solid #444;border-radius:999px;padding:4px 8px;font-size:14px;color:#eee;transition:transform .12s ease} .lapiz-btn:active{transform:scale(.9)} label{color:#ddd}
 .topbar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
@@ -43,17 +43,20 @@ details.menu .menu-cont{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justi
 .tabla-ver .celda-llena{background:#1a9e4a;color:#fff;font-weight:800;border:1px solid #2ecc71}
 .tabla-ver .celda-llena.celda-num{color:#fff}
 .carrusel-wrap{margin-top:12px}
-.carrusel{overflow-x:auto;display:flex;gap:12px;scroll-snap-type:x mandatory;scroll-behavior:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;touch-action:pan-y;overscroll-behavior-x:contain;scrollbar-width:none}
+.carrusel{overflow-x:auto;display:flex;gap:12px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding-bottom:4px;touch-action:pan-y;overscroll-behavior-x:contain;scrollbar-width:none}
 .carrusel::-webkit-scrollbar{display:none}
-.carrusel .slide{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+.carrusel.animando{scroll-behavior:smooth}
+.carrusel.sin-anim{scroll-behavior:auto}
+.carrusel .slide{flex:0 0 100%;scroll-snap-align:center;min-width:0;animation:slideIn .38s cubic-bezier(.22,.9,.3,1) both}
 .carrusel .slide .muestra{margin-bottom:0}
 .carrusel-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
 .carrusel-nav button{width:44px;height:44px;border-radius:999px;border:1px solid #2e7d46;background:#1e3a26;color:#a8e6b8;font-size:22px}
 .puntos{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.punto{width:9px;height:9px;border-radius:999px;background:#444;border:none;padding:0}
+.punto{width:9px;height:9px;border-radius:999px;background:#444;border:none;padding:0;transition:all .3s ease}
 .punto.activo{background:#1a9e4a;width:22px}
 .chip-muestra{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid #444;background:#24292f;margin-bottom:8px;font-size:15px}
 .chip-muestra.activa{border-color:#1a9e4a;background:#1e3a26}
+@keyframes slideIn{from{opacity:.35;transform:translateX(var(--dir,14px)) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes resaltar{0%,100%{filter:brightness(1);text-shadow:0 0 0 transparent}50%{filter:brightness(1.35);text-shadow:0 0 10px rgba(255,255,255,.25)}}
 @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 </style>
@@ -62,7 +65,7 @@ const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxAo8L1Ltqanh
 </script>
 </head>
 <body>
-<div id="pantalla-entrada" class="wrap entrada"><h1>Libreta - v8.9 EDITAR / VER</h1><p class="small">Elige tu perfil.</p><div id="botones-perfiles"></div><div id="pin-area" class="pin-box hidden"><div id="pin-titulo" style="font-weight:700;margin-bottom:8px"></div><input id="pin-input" inputmode="numeric" maxlength="4" style="text-align:center;font-size:22px;letter-spacing:6px"><div class="fila" style="justify-content:center"><button class="btn" id="btn-entrar-pin">Entrar</button><button class="btn" id="btn-cancelar-pin">Cancelar</button></div><div id="pin-error" class="small" style="color:#ff6b6b;margin-top:8px"></div></div>
+<div id="pantalla-entrada" class="wrap entrada"><h1>Libreta - v8.10 EDITAR / VER</h1><p class="small">Elige tu perfil.</p><div id="botones-perfiles"></div><div id="pin-area" class="pin-box hidden"><div id="pin-titulo" style="font-weight:700;margin-bottom:8px"></div><input id="pin-input" inputmode="numeric" maxlength="4" style="text-align:center;font-size:22px;letter-spacing:6px"><div class="fila" style="justify-content:center"><button class="btn" id="btn-entrar-pin">Entrar</button><button class="btn" id="btn-cancelar-pin">Cancelar</button></div><div id="pin-error" class="small" style="color:#ff6b6b;margin-top:8px"></div></div>
 <div id="modo-area" class="modo-box hidden"><div style="font-weight:800;font-size:19px" id="modo-titulo">¿Cómo querés entrar?</div><p class="small" id="modo-sub">Editar = solo este dispositivo puede cambiar datos. Visualizar = solo ver en tiempo real, sin subir nada.</p><button class="modo-btn" id="btn-modo-editar">✏️ Editar datos</button><button class="modo-btn ver" id="btn-modo-ver">👁️ Solo visualizar</button><div id="modo-aviso" class="small" style="color:#ffb84d;margin-top:8px"></div></div></div>
 <div id="app" class="wrap hidden"><header><h1 id="titulo">Libreta</h1><div class="topbar"><span id="banner-modo" class="pill pill-editar">✏️ Editando</span><span class="pill-fecha" id="fecha-hoy"></span><button class="btn btn-azul btn-chico hidden" id="btn-tomar-edicion">✏️ Tomar edición</button><button class="btn btn-chico hidden" id="btn-pasar-ver">👁️ Pasar a visualizar</button><button class="btn btn-chico" id="btn-pantalla-completa">⛶ Pantalla completa</button></div><details class="menu"><summary>Menú ▾ &nbsp;<span id="guardado" class="small">Guardado</span></summary><div class="menu-cont"><button class="btn btn-chico" id="btn-cambiar-perfil">Cambiar de perfil</button><button class="btn btn-azul btn-chico" id="btn-bajar-catalogo">Bajar catálogo</button><span id="fila-exportar" style="display:contents"><button class="btn btn-chico" id="btn-exportar-respaldo">Exportar Respaldo</button><button class="btn btn-chico" id="btn-exportar-catalogos">Exportar Catálogos</button><button class="btn btn-chico" id="btn-importar">Importar</button></span></div></details></header>
 <div class="card"><h2>Lista de trabajo</h2><div id="zona-buscar"><label>Buscar producto - escribí y tocá el que sale abajo</label><input id="buscar-producto" autocomplete="off" placeholder="Escribí acá, ej: Man..."><div id="sug-producto" class="sug-prod hidden"></div><label style="display:block;margin-top:8px">Observaciones del producto</label><input id="obs-producto-nuevo"><div class="fila"><button class="btn btn-verde" id="btn-add-muestra">+ Agregar muestra</button></div></div><div id="carrusel-wrap" class="carrusel-wrap hidden"><div id="carrusel" class="carrusel"></div><div class="carrusel-nav"><button id="btn-carrusel-ant" type="button">‹</button><span id="carrusel-contador" class="small">1 / 1</span><button id="btn-carrusel-sig" type="button">›</button></div><div id="carrusel-puntos" class="puntos"></div></div><div id="lista-muestras" style="margin-top:12px"></div><details style="margin-top:14px"><summary><b>Análisis listos / Ocultos</b></summary><div id="lista-ocultas" style="margin-top:10px"></div></details></div>
@@ -91,6 +94,7 @@ function toggleControles(){ controlesAbierto=!controlesAbierto; const cuerpo=doc
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 let bajando=false;let ultimoSyncLocal=0;let timerSync=null;let subiendo=false;let pendienteSync=false;
 let carruselIndice=0; let carruselSincronizando=false;
+let carruselDir=1;
 function aplicarModoUI(){
   const banner=document.getElementById('banner-modo');
   const app=document.getElementById('app');
@@ -278,7 +282,7 @@ document.getElementById('btn-add-analisis').onclick=()=>{ if(esVer()) return; co
 document.getElementById('btn-pegar-analisis').onclick=()=>{ if(esVer()) return; const txt=document.getElementById('pegar-analisis').value;const nombres=txt.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);nombres.forEach(n=>{if(!datos().analisis.some(a=>a.nombre.toLowerCase()===n.toLowerCase()))datos().analisis.push({id:uid(),nombre:n});});document.getElementById('pegar-analisis').value='';guardar();renderTodo();syncToSheets(); };
 document.getElementById('btn-add-lista').onclick=()=>{ if(esVer()) return; const v=document.getElementById('nueva-lista').value.trim();if(!v)return;datos().listas.push({id:uid(),nombre:v,analisisNombres:[]});document.getElementById('nueva-lista').value='';guardar();renderTodo();syncToSheets(); };
 function crearAnalisis(n){return {id:uid(),nombre:n,peso:'',lectura:'',resultado:'',observaciones:'',check:false};}
-document.getElementById('btn-add-muestra').onclick=()=>{ if(esVer()) return; const nombre=document.getElementById('buscar-producto').value.trim();if(!nombre)return alert('Escribe producto');const obs=document.getElementById('obs-producto-nuevo').value;datos().muestras.forEach(x=>x.colapsada=true);datos().muestras.unshift({id:uid(),producto:nombre,observacionesProducto:obs,analisis:[],oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()});carruselIndice=0;document.getElementById('buscar-producto').value='';document.getElementById('obs-producto-nuevo').value='';guardar();renderTodo();syncToSheets(); };
+document.getElementById('btn-add-muestra').onclick=()=>{ if(esVer()) return; const nombre=document.getElementById('buscar-producto').value.trim();if(!nombre)return alert('Escribe producto');const obs=document.getElementById('obs-producto-nuevo').value;datos().muestras.forEach(x=>x.colapsada=true);datos().muestras.unshift({id:uid(),producto:nombre,observacionesProducto:obs,analisis:[],oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()});carruselIndice=0;carruselDir=1;document.getElementById('buscar-producto').value='';document.getElementById('obs-producto-nuevo').value='';guardar();renderTodo();syncToSheets(); };
 function renderMuestras(){
   const d=datos();
   if(esVer()){
@@ -297,14 +301,15 @@ function renderMuestras(){
   car.innerHTML='';
   visibles.forEach((m)=>{
     const slide=document.createElement('div'); slide.className='slide';
-    const copia={...m, colapsada:false};
+    slide.style.setProperty('--dir',(carruselDir>0?'34px':'-34px'));
     const tarjeta=crearTarjetaCarrusel(m);
     slide.appendChild(tarjeta); car.appendChild(slide);
   });
   document.getElementById('carrusel-contador').textContent=(carruselIndice+1)+' / '+visibles.length;
   const puntos=document.getElementById('carrusel-puntos'); puntos.innerHTML='';
   visibles.forEach((m,i)=>{ const b=document.createElement('button'); b.className='punto'+(i===carruselIndice?' activo':''); b.onclick=()=>irACarrusel(i); puntos.appendChild(b); });
-  setTimeout(()=>{ const el=car.children[carruselIndice]; if(el) car.scrollTo({left:el.offsetLeft,behavior:'instant'}); },30);
+  car.classList.remove('sin-anim'); car.classList.add('animando');
+  setTimeout(()=>{ const el=car.children[carruselIndice]; if(el) car.scrollTo({left:el.offsetLeft,behavior:'smooth'}); },30);
   const cont=document.getElementById('lista-muestras'); cont.innerHTML='';
   const tituloLista=document.createElement('div'); tituloLista.className='small'; tituloLista.style.margin='10px 0 8px'; tituloLista.textContent='Todas las muestras — tocá una para ir a ella en el carrusel:'; cont.appendChild(tituloLista);
   visibles.forEach((m,i)=>{
@@ -315,13 +320,14 @@ function renderMuestras(){
   const oc=document.getElementById('lista-ocultas');oc.innerHTML='';const ocultas=d.muestras.filter(m=>m.oculta);if(!ocultas.length)oc.innerHTML='<span class="small">No hay ocultas</span>';ocultas.forEach(m=>oc.appendChild(crearTarjeta(m,true)));
 }
 function irACarrusel(i){
+  if(i>carruselIndice) carruselDir=1; else if(i<carruselIndice) carruselDir=-1;
   carruselIndice=i; const d=datos(); const visibles=d.muestras.filter(m=>!m.oculta); if(!visibles[i]) return;
   visibles.forEach((m,idx)=>{ m.colapsada = (idx!==i); });
   guardar(); renderTodo();
   document.getElementById('carrusel-wrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.getElementById('btn-carrusel-ant').onclick=()=>{ const n=datos().muestras.filter(m=>!m.oculta).length; if(!n) return; carruselIndice=(carruselIndice-1+n)%n; irACarrusel(carruselIndice); };
-document.getElementById('btn-carrusel-sig').onclick=()=>{ const n=datos().muestras.filter(m=>!m.oculta).length; if(!n) return; carruselIndice=(carruselIndice+1)%n; irACarrusel(carruselIndice); };
+document.getElementById('btn-carrusel-ant').onclick=()=>{ const n=datos().muestras.filter(m=>!m.oculta).length; if(!n) return; carruselDir=-1; carruselIndice=(carruselIndice-1+n)%n; irACarrusel(carruselIndice); };
+document.getElementById('btn-carrusel-sig').onclick=()=>{ const n=datos().muestras.filter(m=>!m.oculta).length; if(!n) return; carruselDir=1; carruselIndice=(carruselIndice+1)%n; irACarrusel(carruselIndice); };
 let carruselScrollTimer=null;
 let carruselTouchStartX=0, carruselTouchStartY=0, carruselTouchStartIndice=0, carruselTouchActivo=false, carruselTouchDX=0;
 const carEl=document.getElementById('carrusel');
@@ -330,6 +336,7 @@ carEl.addEventListener('touchstart',e=>{
   carruselTouchActivo=true; carruselTouchDX=0;
   carruselTouchStartX=e.touches[0].clientX; carruselTouchStartY=e.touches[0].clientY;
   carruselTouchStartIndice=carruselIndice;
+  carEl.classList.remove('animando'); carEl.classList.add('sin-anim');
 },{passive:true});
 carEl.addEventListener('touchmove',e=>{
   if(!carruselTouchActivo||!e.touches.length) return;
@@ -348,7 +355,9 @@ carEl.addEventListener('touchend',e=>{
   let destino=carruselTouchStartIndice;
   if(dx < -umbral && destino < n-1) destino=destino+1;
   else if(dx > umbral && destino > 0) destino=destino-1;
+  carEl.classList.remove('sin-anim'); carEl.classList.add('animando');
   if(destino!==carruselIndice){
+    carruselDir = destino>carruselIndice ? 1 : -1;
     carruselIndice=destino;
     const d=datos(); const visibles=d.muestras.filter(m=>!m.oculta);
     visibles.forEach((m,idx)=>{ m.colapsada=(idx!==destino); });
@@ -358,7 +367,7 @@ carEl.addEventListener('touchend',e=>{
     if(el) car.scrollTo({left:el.offsetLeft,behavior:'smooth'});
   }
 },{passive:true});
-carEl.addEventListener('touchcancel',()=>{ carruselTouchActivo=false; },{passive:true});
+carEl.addEventListener('touchcancel',()=>{ carruselTouchActivo=false; carEl.classList.remove('sin-anim'); carEl.classList.add('animando'); },{passive:true});
 carEl.addEventListener('scroll',()=>{
   if(carruselSincronizando) return;
   if(carruselTouchActivo) return;
@@ -368,7 +377,7 @@ carEl.addEventListener('scroll',()=>{
     let mejor=0, mejorDist=Infinity;
     [...car.children].forEach((el,i)=>{ const dist=Math.abs(el.offsetLeft - car.scrollLeft); if(dist<mejorDist){ mejorDist=dist; mejor=i; } });
     if(Math.abs(mejor-carruselIndice)>1){ mejor=carruselIndice + (mejor>carruselIndice?1:-1); }
-    if(mejor!==carruselIndice){ carruselIndice=mejor; const d=datos(); const visibles=d.muestras.filter(m=>!m.oculta); visibles.forEach((m,idx)=>{ m.colapsada=(idx!==mejor); }); localStorage.setItem(KEY,JSON.stringify(store)); renderTodo(); }
+    if(mejor!==carruselIndice){ carruselDir = mejor>carruselIndice ? 1 : -1; carruselIndice=mejor; const d=datos(); const visibles=d.muestras.filter(m=>!m.oculta); visibles.forEach((m,idx)=>{ m.colapsada=(idx!==mejor); }); localStorage.setItem(KEY,JSON.stringify(store)); renderTodo(); }
   },120);
 });
 function valorVer(texto){ const div=document.createElement('div'); div.className='valor-ver'+(texto?'':' vacio'); div.textContent=texto||'—'; return div; }
@@ -410,7 +419,7 @@ function crearTarjeta(m,esOculta){const div=document.createElement('div');div.cl
   }
   const tabs=document.createElement('div');tabs.className='tabs';tabs.style.marginTop='10px';m.analisis.forEach((a,idx)=>{const b=document.createElement('button');let cls='tab';if(m.activo===idx&&!a.check)cls='tab activo-sin-check';if(m.activo===idx&&a.check)cls='tab activo-con-check';if(m.activo!==idx&&a.check)cls='tab inactivo-con-check';b.className=cls;b.textContent=a.nombre;b.onclick=()=>{m.activo=idx;if(!esVer()) guardar();else localStorage.setItem(KEY,JSON.stringify(store));renderTodo();};tabs.appendChild(b);});body.appendChild(tabs);if(m.analisis.length){const a=m.analisis[m.activo||0];const det=document.createElement('div');det.style.marginTop='10px';det.innerHTML=`<b>${a.nombre}</b>`;
   const cd=document.createElement('div');cd.className='check';const chk=document.createElement('input');chk.type='checkbox';chk.checked=!!a.check;chk.onchange=()=>{a.check=chk.checked;a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();};const lb=document.createElement('label');lb.textContent=' Ya terminé';cd.appendChild(chk);cd.appendChild(lb);det.appendChild(cd);const grid=document.createElement('div');grid.className='grid2';grid.style.marginTop='10px';[['Peso','peso'],['Lectura','lectura'],['Resultado','resultado']].forEach(([label,key])=>{const inp=document.createElement('input');inp.inputMode='decimal';inp.value=a[key]||'';inp.className=a[key]?'lleno':'';const lab=document.createElement('label');lab.textContent=label;lab.appendChild(inp);inp.oninput=()=>{a[key]=inp.value;inp.className=inp.value?'lleno':'';a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncDebounced();};inp.onchange=()=>{a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncToSheets();};grid.appendChild(lab);});const labObs=document.createElement('label');labObs.textContent='Observaciones';const inpObs=document.createElement('input');inpObs.value=a.observaciones||'';inpObs.className=a.observaciones?'lleno':'';const sug=document.createElement('div');sug.className='sug hidden';function mostrarAmbas(){sug.innerHTML='';['Positivo','Negativo'].forEach(t=>{const d2=document.createElement('div');d2.textContent=t;d2.onclick=()=>{a.observaciones=t;inpObs.value=t;inpObs.className='lleno';sug.classList.add('hidden');a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncToSheets();};sug.appendChild(d2);});sug.classList.remove('hidden');}inpObs.oninput=()=>{a.observaciones=inpObs.value;inpObs.className=inpObs.value?'lleno':'';a._updatedAt=Date.now();m._updatedAt=Date.now();guardar();syncDebounced();};inpObs.onfocus=()=>{if(!inpObs.value.trim())mostrarAmbas();};inpObs.onblur=()=>setTimeout(()=>sug.classList.add('hidden'),200);labObs.appendChild(inpObs);labObs.appendChild(sug);grid.appendChild(labObs);det.appendChild(grid);
-body.appendChild(det);}const fila=document.createElement('div');fila.className='fila';const bA=document.createElement('button');bA.textContent='+ Análisis';bA.className='btn btn-azul';bA.onclick=()=>mostrarAnalisis(div,m);const bL=document.createElement('button');bL.textContent='+ Lista';bL.className='btn btn-azul';bL.onclick=()=>mostrarListas(div,m);fila.appendChild(bA);fila.appendChild(bL);body.appendChild(fila);const zona=document.createElement('div');zona.className='zona-listas';body.appendChild(zona);const fila2=document.createElement('div');fila2.className='fila';const bDup=document.createElement('button');bDup.textContent='Duplicar';bDup.className='btn';bDup.onclick=()=>{datos().muestras.forEach(x=>x.colapsada=true);datos().muestras.unshift({id:uid(),producto:m.producto,observacionesProducto:'',analisis:m.analisis.map(a=>crearAnalisis(a.nombre)),oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()});carruselIndice=0;guardar();renderTodo();syncToSheets();};const bOcu=document.createElement('button');bOcu.textContent=esOculta?'Mostrar':'Ocultar';bOcu.className='btn';bOcu.onclick=()=>{m.oculta=!esOculta;m._updatedAt=Date.now();m.hiddenAt=m.oculta?new Date().toISOString():null;guardar();renderTodo();syncToSheets();};const bDel=document.createElement('button');bDel.textContent='Eliminar';bDel.className='btn btn-rojo';bDel.onclick=async()=>{if(confirm('¿Eliminar?')){datos().muestras=datos().muestras.filter(x=>x.id!==m.id);guardar();renderTodo();await syncToSheets();await bajarDeNube(true);}};fila2.appendChild(bDup);fila2.appendChild(bOcu);fila2.appendChild(bDel);body.appendChild(fila2);div.appendChild(body);}return div;}
+body.appendChild(det);}const fila=document.createElement('div');fila.className='fila';const bA=document.createElement('button');bA.textContent='+ Análisis';bA.className='btn btn-azul';bA.onclick=()=>mostrarAnalisis(div,m);const bL=document.createElement('button');bL.textContent='+ Lista';bL.className='btn btn-azul';bL.onclick=()=>mostrarListas(div,m);fila.appendChild(bA);fila.appendChild(bL);body.appendChild(fila);const zona=document.createElement('div');zona.className='zona-listas';body.appendChild(zona);const fila2=document.createElement('div');fila2.className='fila';const bDup=document.createElement('button');bDup.textContent='Duplicar';bDup.className='btn';bDup.onclick=()=>{datos().muestras.forEach(x=>x.colapsada=true);datos().muestras.unshift({id:uid(),producto:m.producto,observacionesProducto:'',analisis:m.analisis.map(a=>crearAnalisis(a.nombre)),oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()});carruselIndice=0;carruselDir=1;guardar();renderTodo();syncToSheets();};const bOcu=document.createElement('button');bOcu.textContent=esOculta?'Mostrar':'Ocultar';bOcu.className='btn';bOcu.onclick=()=>{m.oculta=!esOculta;m._updatedAt=Date.now();m.hiddenAt=m.oculta?new Date().toISOString():null;guardar();renderTodo();syncToSheets();};const bDel=document.createElement('button');bDel.textContent='Eliminar';bDel.className='btn btn-rojo';bDel.onclick=async()=>{if(confirm('¿Eliminar?')){datos().muestras=datos().muestras.filter(x=>x.id!==m.id);guardar();renderTodo();await syncToSheets();await bajarDeNube(true);}};fila2.appendChild(bDup);fila2.appendChild(bOcu);fila2.appendChild(bDel);body.appendChild(fila2);div.appendChild(body);}return div;}
 function mostrarAnalisis(cont,m){ if(esVer()) return; const zona=cont.querySelector('.zona-listas');zona.innerHTML='';datos().analisis.forEach(a=>{if(m.analisis.some(x=>x.nombre===a.nombre))return;const b=document.createElement('button');b.textContent=a.nombre;b.className='btn';b.onclick=()=>{m.analisis.push(crearAnalisis(a.nombre));m.activo=m.analisis.length-1;m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();};zona.appendChild(b);});}
 function mostrarListas(cont,m){ if(esVer()) return; const zona=cont.querySelector('.zona-listas');zona.innerHTML='';datos().listas.forEach(l=>{const b=document.createElement('button');b.textContent=l.nombre;b.className='btn';b.onclick=()=>{l.analisisNombres.forEach(n=>{if(!m.analisis.some(x=>x.nombre===n))m.analisis.push(crearAnalisis(n));});m._updatedAt=Date.now();guardar();renderTodo();syncToSheets();};zona.appendChild(b);});}
 function renderTodo(){if(!perfilActivo)return;renderCatalogos();renderMuestras();document.getElementById('blanco-input').value=datos().blanco||'';document.getElementById('titulo').textContent='Libreta - '+nombreVisual(perfilActivo);}
