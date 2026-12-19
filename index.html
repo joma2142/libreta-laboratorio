@@ -77,9 +77,12 @@ details.menu .menu-cont{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justi
 @keyframes resaltar{0%,100%{filter:brightness(1);text-shadow:0 0 0 transparent}50%{filter:brightness(1.35);text-shadow:0 0 10px rgba(255,255,255,.25)}}
 @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 /* SOLO NUEVO: Excel Por muestra - titulo y espejo fijos */
-.excel-fijo{position:sticky;top:0;z-index:10;background:#0f1114;padding:10px 2px 10px;margin:0 -2px}
+.excel-fijo{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:900px;z-index:100;background:#0f1114;padding:10px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.excel-fijo-espacio{height:110px}
 .excel-espejo1{background:linear-gradient(135deg,#145a32,#1a9e4a);border:2px solid #4ade80;border-radius:14px;padding:14px 12px;font-weight:800;font-size:22px;text-align:center;white-space:normal;word-break:break-word;animation:resaltar 1.6s ease-in-out infinite,brilloTitulo 2.2s ease-in-out infinite;box-shadow:0 0 18px rgba(26,158,74,.55)}
-.excel-espejo1 .porc{font-size:24px}
+.excel-espejo1 span{font-size:22px;line-height:1.2}
+.excel-espejo1 .obs-muestra{font-size:22px;line-height:1.2}
+.excel-espejo1 .porc{font-size:22px;line-height:1.2}
 .excel-espejo1 .porc.rojo{color:#ff6b6b;text-shadow:0 0 10px rgba(255,107,107,.8)}
 .excel-espejo1 .porc.amarillo{color:#ffe93d;text-shadow:0 0 10px rgba(255,233,61,.8)}
 .excel-espejo1 .porc.verde{color:#4ade80;text-shadow:0 0 10px rgba(74,222,128,.8)}
@@ -93,7 +96,8 @@ details.menu .menu-cont{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justi
 .tabla-excel th{background:#2a2f36;color:#fff;text-align:left;padding:10px 8px;font-size:13px;border-bottom:1px solid #444;white-space:nowrap}
 .tabla-excel td{padding:8px;border-bottom:1px solid #333;vertical-align:top}
 .tabla-excel input{padding:10px;font-size:15px;min-width:90px}
-.tabla-excel input:focus{border-color:#ffe93d;box-shadow:0 0 0 3px rgba(255,233,61,.35);background:#3a3410}
+.tabla-excel input:focus{border-color:#ffe93d;border-width:3px;background:#3a3410;animation:titilaCampo .9s ease-in-out infinite}
+@keyframes titilaCampo{0%,100%{box-shadow:0 0 0 3px rgba(255,233,61,.35);background:#3a3410}50%{box-shadow:0 0 0 6px rgba(255,233,61,.85),0 0 22px rgba(255,233,61,.85);background:#4a4315}}
 .tabla-excel .celda-nombre{font-weight:800;white-space:nowrap;min-width:120px}
 .tabla-excel .check-excel{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
 .tabla-excel .check-excel input{width:20px;height:20px;accent-color:#1a9e4a}
@@ -399,7 +403,17 @@ function crearFilaAnalisis(m,a,esTerminada){
   checkWrap.appendChild(chk); checkWrap.appendChild(lb); fila.appendChild(checkWrap);
   return fila;
 }
-/* SOLO CAMBIO: Por muestra ahora es Excel, sin carrusel */
+/* SOLO CAMBIO: Por muestra ahora es Excel, sin carrusel - barra FIJA real */
+function ajustarBarraFija(fijo,espacio){
+  if(!fijo||!espacio) return;
+  if(window.visualViewport){ fijo.style.top=window.visualViewport.offsetTop+'px'; }
+  else { fijo.style.top='0px'; }
+  requestAnimationFrame(()=>{ espacio.style.height=fijo.offsetHeight+'px'; });
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',()=>{ const f=document.querySelector('.excel-fijo'); const e=document.querySelector('.excel-fijo-espacio'); ajustarBarraFija(f,e); });
+  window.visualViewport.addEventListener('scroll',()=>{ const f=document.querySelector('.excel-fijo'); const e=document.querySelector('.excel-fijo-espacio'); ajustarBarraFija(f,e); });
+}
 function crearExcelMuestra(m,visibles){
   const box=document.createElement('div');
   const p=porc(m); const cp=clasePorc(p);
@@ -410,8 +424,11 @@ function crearExcelMuestra(m,visibles){
   const esp2=document.createElement('div'); esp2.className='excel-espejo2';
   fijo.appendChild(esp2);
   box.appendChild(fijo);
-  function mostrarEsp2(nombre,etiqueta,valor){ esp2.textContent=nombre+' — '+etiqueta+': '+(valor||''); esp2.classList.add('visible'); }
-  function ocultarEsp2(){ esp2.classList.remove('visible'); esp2.textContent=''; }
+  const espacio=document.createElement('div'); espacio.className='excel-fijo-espacio';
+  box.appendChild(espacio);
+  setTimeout(()=>ajustarBarraFija(fijo,espacio),30);
+  function mostrarEsp2(nombre,etiqueta,valor){ esp2.textContent=nombre+' — '+etiqueta+': '+(valor||''); esp2.classList.add('visible'); ajustarBarraFija(fijo,espacio); }
+  function ocultarEsp2(){ esp2.classList.remove('visible'); esp2.textContent=''; ajustarBarraFija(fijo,espacio); }
   const btns=document.createElement('div'); btns.className='excel-botones';
   visibles.forEach((mm,i)=>{
     const b=document.createElement('button'); b.textContent=mm.producto+(mm.observacionesProducto?' • '+mm.observacionesProducto:'');
