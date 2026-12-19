@@ -76,6 +76,22 @@ details.menu .menu-cont{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justi
 @keyframes slideIn{from{opacity:.35;transform:translateX(var(--dir,14px)) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes resaltar{0%,100%{filter:brightness(1);text-shadow:0 0 0 transparent}50%{filter:brightness(1.35);text-shadow:0 0 10px rgba(255,255,255,.25)}}
 @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* SOLO NUEVO: Excel Por muestra */
+.excel-fijo{position:sticky;top:0;z-index:5;background:#1e2227;padding:10px 0 8px}
+.excel-espejo1{background:#2f4a6b;border:1px solid #5aa2ff;border-radius:10px;padding:10px 12px;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.excel-espejo2{display:none;background:#2f4a6b;border:1px solid #5aa2ff;border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.excel-espejo2.visible{display:block}
+.excel-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.excel-botones button{padding:12px 14px;border-radius:12px;border:1px solid #444;background:#24292f;font-size:15px;font-weight:700}
+.excel-botones button.activa{background:#ffe93d;color:#000;border-color:#ffe93d}
+.excel-wrap{overflow-x:auto;margin-top:10px;border:1px solid #444;border-radius:12px}
+.tabla-excel{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.tabla-excel th{background:#2a2f36;color:#fff;text-align:left;padding:10px 8px;font-size:13px;border-bottom:1px solid #444;white-space:nowrap}
+.tabla-excel td{padding:8px;border-bottom:1px solid #333;vertical-align:top}
+.tabla-excel input{padding:10px;font-size:15px;min-width:90px}
+.tabla-excel .celda-nombre{font-weight:800;white-space:nowrap;min-width:120px}
+.tabla-excel .check-excel{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.tabla-excel .check-excel input{width:20px;height:20px;accent-color:#1a9e4a}
 </style>
 <script>
 const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxAo8L1LtqanhhIifH7mGjdCqtwAPWBHlxjW9D0BFHZ6Bzcwi26KdI6t7LFy_uUaxHCng/exec";
@@ -375,6 +391,73 @@ function crearFilaAnalisis(m,a,esTerminada){
   checkWrap.appendChild(chk); checkWrap.appendChild(lb); fila.appendChild(checkWrap);
   return fila;
 }
+/* SOLO CAMBIO: Por muestra ahora es Excel, sin carrusel */
+function crearExcelMuestra(m,visibles){
+  const box=document.createElement('div');
+  const p=porc(m); const cp=clasePorc(p);
+  const fijo=document.createElement('div'); fijo.className='excel-fijo';
+  const esp1=document.createElement('div'); esp1.className='excel-espejo1';
+  esp1.innerHTML='<span>'+m.producto+'</span>'+(m.observacionesProducto?' <span class="obs-muestra '+cp+'">• '+m.observacionesProducto+'</span>':'')+' <span class="porc '+cp+'">'+p+'%</span>';
+  fijo.appendChild(esp1);
+  const esp2=document.createElement('div'); esp2.className='excel-espejo2';
+  fijo.appendChild(esp2);
+  box.appendChild(fijo);
+  function mostrarEsp2(nombre,etiqueta,valor){ esp2.textContent=nombre+' — '+etiqueta+': '+(valor||''); esp2.classList.add('visible'); }
+  function ocultarEsp2(){ esp2.classList.remove('visible'); esp2.textContent=''; }
+  const btns=document.createElement('div'); btns.className='excel-botones';
+  visibles.forEach((mm,i)=>{
+    const b=document.createElement('button'); b.textContent=mm.producto+(mm.observacionesProducto?' • '+mm.observacionesProducto:'');
+    if(mm.id===m.id) b.className='activa';
+    b.onclick=()=>{ carruselIndice=i; guardar(); renderTodo(); };
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  const wrap=document.createElement('div'); wrap.className='excel-wrap';
+  const tabla=document.createElement('table'); tabla.className='tabla-excel';
+  tabla.innerHTML='<thead><tr><th>Análisis</th><th>Peso</th><th>Lectura</th><th>Resultado</th><th>Observación</th><th>Terminado</th></tr></thead>';
+  const tbody=document.createElement('tbody');
+  if(!m.analisis.length){ const tr=document.createElement('tr'); const td=document.createElement('td'); td.colSpan=6; td.textContent='Sin análisis todavía — usá + Análisis o + Lista abajo'; td.className='celda-vacia'; tr.appendChild(td); tbody.appendChild(tr); }
+  m.analisis.forEach(a=>{
+    const tr=document.createElement('tr');
+    const tdN=document.createElement('td'); tdN.className='celda-nombre'; tdN.textContent=a.nombre; tr.appendChild(tdN);
+    [['Peso','peso'],['Lectura','lectura'],['Resultado','resultado']].forEach(([label,key])=>{
+      const td=document.createElement('td'); const inp=document.createElement('input'); inp.inputMode='decimal'; inp.value=a[key]||''; inp.className=a[key]?'lleno':'';
+      inp.oninput=()=>{ a[key]=inp.value; inp.className=inp.value?'lleno':''; a._updatedAt=Date.now(); m._updatedAt=Date.now(); guardar(); syncDebounced(); };
+      inp.addEventListener('input',()=>mostrarEsp2(a.nombre,label,inp.value));
+      inp.addEventListener('focus',()=>mostrarEsp2(a.nombre,label,inp.value));
+      inp.addEventListener('blur',()=>ocultarEsp2());
+      inp.onchange=()=>{ a._updatedAt=Date.now(); m._updatedAt=Date.now(); guardar(); syncToSheets(); };
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    const tdO=document.createElement('td'); const inpO=document.createElement('input'); inpO.value=a.observaciones||''; inpO.className=a.observaciones?'lleno':'';
+    const sug=document.createElement('div'); sug.className='sug hidden';
+    function mostrarAmbas(){ sug.innerHTML=''; ['Positivo','Negativo'].forEach(t=>{ const d2=document.createElement('div'); d2.textContent=t; d2.onclick=()=>{ a.observaciones=t; inpO.value=t; inpO.className='lleno'; sug.classList.add('hidden'); mostrarEsp2(a.nombre,'Observación',t); a._updatedAt=Date.now(); m._updatedAt=Date.now(); guardar(); syncToSheets(); }; sug.appendChild(d2); }); sug.classList.remove('hidden'); }
+    inpO.oninput=()=>{ a.observaciones=inpO.value; inpO.className=inpO.value?'lleno':''; a._updatedAt=Date.now(); m._updatedAt=Date.now(); guardar(); syncDebounced(); };
+    inpO.addEventListener('input',()=>mostrarEsp2(a.nombre,'Observación',inpO.value));
+    inpO.addEventListener('focus',()=>{ mostrarEsp2(a.nombre,'Observación',inpO.value); if(!inpO.value.trim()) mostrarAmbas(); });
+    inpO.addEventListener('blur',()=>setTimeout(()=>{ ocultarEsp2(); sug.classList.add('hidden'); },150));
+    tdO.appendChild(inpO); tdO.appendChild(sug); tr.appendChild(tdO);
+    const tdC=document.createElement('td'); const lab=document.createElement('label'); lab.className='check-excel'; const chk=document.createElement('input'); chk.type='checkbox'; chk.checked=!!a.check;
+    chk.onchange=()=>{ a.check=chk.checked; a._updatedAt=Date.now(); m._updatedAt=Date.now(); guardar(); renderTodo(); syncToSheets(); };
+    const sp=document.createElement('span'); sp.textContent='Ya terminé'; lab.appendChild(chk); lab.appendChild(sp); tdC.appendChild(lab); tr.appendChild(tdC);
+    tbody.appendChild(tr);
+  });
+  tabla.appendChild(tbody); wrap.appendChild(tabla); box.appendChild(wrap);
+  const fila=document.createElement('div'); fila.className='fila';
+  const bA=document.createElement('button'); bA.textContent='+ Análisis'; bA.className='btn btn-azul'; bA.onclick=()=>mostrarAnalisis(box,m);
+  const bL=document.createElement('button'); bL.textContent='+ Lista'; bL.className='btn btn-azul'; bL.onclick=()=>mostrarListas(box,m);
+  fila.appendChild(bA); fila.appendChild(bL); box.appendChild(fila);
+  const zona=document.createElement('div'); zona.className='zona-listas'; box.appendChild(zona);
+  const fila2=document.createElement('div'); fila2.className='fila';
+  const bDup=document.createElement('button'); bDup.textContent='Duplicar'; bDup.className='btn';
+  bDup.onclick=()=>{ datos().muestras.forEach(x=>x.colapsada=true); datos().muestras.unshift({id:uid(),producto:m.producto,observacionesProducto:'',analisis:m.analisis.map(a=>crearAnalisis(a.nombre)),oculta:false,hiddenAt:null,creada:new Date().toISOString(),activo:0,colapsada:false,_updatedAt:Date.now()}); carruselIndice=0; carruselDir=1; guardar(); renderTodo(); syncToSheets(); };
+  const bOcu=document.createElement('button'); bOcu.textContent='Ocultar'; bOcu.className='btn';
+  bOcu.onclick=()=>{ m.oculta=true; m._updatedAt=Date.now(); m.hiddenAt=new Date().toISOString(); guardar(); renderTodo(); syncToSheets(); };
+  const bDel=document.createElement('button'); bDel.textContent='Eliminar'; bDel.className='btn btn-rojo';
+  bDel.onclick=async()=>{ if(confirm('¿Eliminar?')){ datos().muestras=datos().muestras.filter(x=>x.id!==m.id); guardar(); renderTodo(); await syncToSheets(); await bajarDeNube(true); } };
+  fila2.appendChild(bDup); fila2.appendChild(bOcu); fila2.appendChild(bDel); box.appendChild(fila2);
+  return box;
+}
 function renderMuestras(){
   const d=datos();
   const tabsVista=document.getElementById('vista-tabs');
@@ -397,33 +480,12 @@ function renderMuestras(){
     return;
   }
   if(panel) panel.classList.add('hidden');
-  const wrap=document.getElementById('carrusel-wrap');
-  const car=document.getElementById('carrusel');
-  if(!visibles.length){ wrap.classList.add('hidden'); document.getElementById('lista-muestras').innerHTML='<span class="small">Sin muestras todavía</span>'; const oc2=document.getElementById('lista-ocultas');oc2.innerHTML='';d.muestras.filter(m=>m.oculta).forEach(m=>oc2.appendChild(crearTarjeta(m,true))); return; }
-  wrap.classList.remove('hidden');
+  document.getElementById('carrusel-wrap').classList.add('hidden');
+  if(!visibles.length){ document.getElementById('lista-muestras').innerHTML='<span class="small">Sin muestras todavía</span>'; const oc2=document.getElementById('lista-ocultas');oc2.innerHTML='';d.muestras.filter(m=>m.oculta).forEach(m=>oc2.appendChild(crearTarjeta(m,true))); return; }
   if(carruselIndice<0) carruselIndice=0; if(carruselIndice>=visibles.length) carruselIndice=visibles.length-1;
   const activa=visibles[carruselIndice];
-  visibles.forEach(m=>{ m.colapsada = (m.id!==activa.id); });
-  car.innerHTML='';
-  visibles.forEach((m,idx)=>{
-    const slide=document.createElement('div'); slide.className='slide';
-    slide.style.setProperty('--dir',(carruselDir>0?'34px':'-34px'));
-    const tarjeta=crearTarjetaCarrusel(m);
-    tarjeta.classList.add((idx%2===0)?'impar':'par');
-    slide.appendChild(tarjeta); car.appendChild(slide);
-  });
-  document.getElementById('carrusel-contador').textContent=(carruselIndice+1)+' / '+visibles.length;
-  const puntos=document.getElementById('carrusel-puntos'); puntos.innerHTML='';
-  visibles.forEach((m,i)=>{ const b=document.createElement('button'); b.className='punto'+(i===carruselIndice?' activo':''); b.onclick=()=>irACarrusel(i); puntos.appendChild(b); });
-  car.classList.remove('sin-anim'); car.classList.add('animando');
-  setTimeout(()=>{ const el=car.children[carruselIndice]; if(el) car.scrollTo({left:el.offsetLeft,behavior:'smooth'}); },30);
   const cont=document.getElementById('lista-muestras'); cont.innerHTML='';
-  const tituloLista=document.createElement('div'); tituloLista.className='small'; tituloLista.style.margin='10px 0 8px'; tituloLista.textContent='Todas las muestras — tocá una para ir a ella en el carrusel:'; cont.appendChild(tituloLista);
-  visibles.forEach((m,i)=>{
-    const p=porc(m); const btn=document.createElement('button'); btn.className='chip-muestra'+(i===carruselIndice?' activa':'');
-    btn.innerHTML=`<span><b>${m.producto}</b> ${m.observacionesProducto? '• '+m.observacionesProducto:''}</span><span class="porc ${clasePorc(p)}">${p}%</span>`;
-    btn.onclick=()=>irACarrusel(i); cont.appendChild(btn);
-  });
+  cont.appendChild(crearExcelMuestra(activa,visibles));
   const oc=document.getElementById('lista-ocultas');oc.innerHTML='';const ocultas=d.muestras.filter(m=>m.oculta);if(!ocultas.length)oc.innerHTML='<span class="small">No hay ocultas</span>';ocultas.forEach(m=>oc.appendChild(crearTarjeta(m,true)));
 }
 function irACarrusel(i){
