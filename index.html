@@ -117,7 +117,9 @@ const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxAo8L1Ltqanh
 <div class="card"><div class="card-head" onclick="toggleControles()"><h2 style="margin:0">Controles del día</h2><button class="flecha" id="flecha-controles" type="button">▶</button></div><div id="cuerpo-controles" style="display:none"><label>Blanco del día</label><input id="blanco-input"><div class="fila"><button class="btn btn-rojo" id="btn-nuevo-dia">Reset / Nuevo día</button></div></div></div>
 <div class="card"><div class="card-head" onclick="toggleCatalogo()"><h2 style="margin:0">Catálogos</h2><button class="flecha" id="flecha-catalogo" type="button">▶</button></div><div id="cuerpo-catalogo" style="display:none"><h3>Productos</h3><div class="fila" id="fila-add-producto"><input id="nuevo-producto" style="flex:1"><button class="btn btn-verde" id="btn-add-producto">+ Agregar producto</button></div><div id="lista-productos"></div><h3>Análisis</h3><div class="fila" id="fila-add-analisis"><input id="nuevo-analisis" style="flex:1" placeholder="Ej: Acidez"><button class="btn btn-verde" id="btn-add-analisis">+ Agregar análisis</button></div><div style="margin-top:10px" id="zona-pegar-analisis"><textarea id="pegar-analisis" rows="4" placeholder="Acidez, Humedad, Color"></textarea><div class="fila"><button class="btn btn-azul" id="btn-pegar-analisis">Agregar todos</button></div></div><div id="lista-analisis"></div><h3>Listas</h3><div class="fila" id="fila-add-lista"><input id="nueva-lista" style="flex:1"><button class="btn btn-verde" id="btn-add-lista">+ Crear lista</button></div><div id="lista-listas"></div></div></div>
 <div class="card hidden" id="panel-importar"><h3>Importar</h3><textarea id="texto-importar" rows="6"></textarea><div class="fila"><button class="btn btn-verde" id="btn-confirmar-importar">Importar este JSON</button><button class="btn" id="btn-cerrar-importar">Cerrar</button></div></div>
-<div class="card hidden" id="panel-exportar"><h3>Exportar</h3><textarea id="texto-exportar" rows="8" readonly></textarea><div class="fila"><button class="btn btn-verde" id="btn-copiar-exportar">Copiar</button><button class="btn" id="btn-cerrar-exportar">Cerrar</button></div></div></div>
+<div class="card hidden" id="panel-exportar"><h3>Exportar</h3><textarea id="texto-exportar" rows="8" readonly></textarea><div class="fila"><button class="btn btn-verde" id="btn-copiar-exportar">Copiar</button><button class="btn" id="btn-cerrar-exportar">Cerrar</button></div></div>
+<div class="card" id="zona-catalogo-abajo" style="text-align:center"><h3>Catálogo para copiar a otro perfil</h3><p class="small">Solo copia el catálogo del perfil donde estás. No toca el otro perfil ni tus muestras.</p><div class="fila" style="justify-content:center"><button class="btn btn-verde" id="btn-exportar-catalogo-abajo" style="padding:14px 18px;font-size:17px">Exportar JSON catálogo</button><button class="btn btn-azul" id="btn-importar-catalogo-abajo" style="padding:14px 18px;font-size:17px">Importar JSON catálogo</button></div></div>
+</div>
 <script>
 const KEY='libreta_perfiles_v2';let store=null,perfilActivo=null,perfilPendientePin=null;
 let MODO='editar';
@@ -149,6 +151,7 @@ function aplicarModoUI(){
   const app=document.getElementById('app');
   const btnTomar=document.getElementById('btn-tomar-edicion');
   const btnPasarVer=document.getElementById('btn-pasar-ver');
+  const zonaAbajo=document.getElementById('zona-catalogo-abajo');
   if(esVer()){
     app.classList.add('solo-ver');
     banner.className='pill pill-ver';
@@ -161,6 +164,7 @@ function aplicarModoUI(){
     document.getElementById('zona-pegar-analisis').style.display='none';
     document.getElementById('fila-add-lista').style.display='none';
     document.getElementById('fila-exportar').style.display='none';
+    if(zonaAbajo) zonaAbajo.style.display='none';
     document.getElementById('panel-importar').classList.add('hidden');
   }else{
     app.classList.remove('solo-ver');
@@ -174,6 +178,7 @@ function aplicarModoUI(){
     document.getElementById('zona-pegar-analisis').style.display='block';
     document.getElementById('fila-add-lista').style.display='flex';
     document.getElementById('fila-exportar').style.display='contents';
+    if(zonaAbajo) zonaAbajo.style.display='block';
   }
   const btnNuevo=document.getElementById('btn-nuevo-dia');
   if(btnNuevo) btnNuevo.style.display=esVer()?'none':'';
@@ -654,6 +659,9 @@ document.getElementById('btn-cerrar-exportar').onclick=()=>document.getElementBy
 document.getElementById('btn-importar').onclick=()=>{ if(esVer()) return; document.getElementById('panel-importar').classList.remove('hidden'); };
 document.getElementById('btn-cerrar-importar').onclick=()=>document.getElementById('panel-importar').classList.add('hidden');
 document.getElementById('btn-confirmar-importar').onclick=()=>{ if(esVer()) return; try{const obj=JSON.parse(document.getElementById('texto-importar').value);const d=datos();if(obj.datos)Object.assign(d,obj.datos);else if(obj.catalogos){d.productos=obj.catalogos.productos||d.productos;d.analisis=obj.catalogos.analisis||d.analisis;d.listas=obj.catalogos.listas||d.listas;}guardar();renderTodo();syncToSheets();alert('Importado');document.getElementById('panel-importar').classList.add('hidden');}catch(e){alert('JSON inválido');}};
+/* SOLO NUEVO: 2 botones abajo del todo */
+document.getElementById('btn-exportar-catalogo-abajo').onclick=()=>{ const d=datos(); document.getElementById('panel-exportar').classList.remove('hidden'); document.getElementById('texto-exportar').value=JSON.stringify({perfil:perfilActivo,catalogos:{productos:d.productos,analisis:d.analisis,listas:d.listas}},null,2); document.getElementById('panel-exportar').scrollIntoView({behavior:'smooth',block:'center'}); };
+document.getElementById('btn-importar-catalogo-abajo').onclick=()=>{ if(esVer()) return; document.getElementById('panel-importar').classList.remove('hidden'); document.getElementById('panel-importar').scrollIntoView({behavior:'smooth',block:'center'}); };
 initStore();renderEntrada();
 </script>
 </body>
