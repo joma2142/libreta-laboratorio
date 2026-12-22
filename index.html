@@ -76,8 +76,8 @@ details.menu .menu-cont{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justi
 @keyframes slideIn{from{opacity:.35;transform:translateX(var(--dir,14px)) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes resaltar{0%,100%{filter:brightness(1);text-shadow:0 0 0 transparent}50%{filter:brightness(1.35);text-shadow:0 0 10px rgba(255,255,255,.25)}}
 @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-/* SOLO NUEVO: Excel Por muestra - titulo y espejo fijos que SIGUEN el scroll */
-.excel-fijo{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:900px;z-index:100;background:#0f1114;padding:10px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+/* SOLO NUEVO: Excel Por muestra - barra en el body, sigue el scroll */
+.excel-fijo{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:900px;z-index:2147483647;background:#0f1114;padding:10px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.45);will-change:top}
 .excel-fijo-espacio{height:110px}
 .excel-espejo1{background:linear-gradient(135deg,#145a32,#1a9e4a);border:2px solid #4ade80;border-radius:14px;padding:14px 12px;font-weight:800;font-size:22px;text-align:center;white-space:normal;word-break:break-word;animation:resaltar 1.6s ease-in-out infinite,brilloTitulo 2.2s ease-in-out infinite;box-shadow:0 0 18px rgba(26,158,74,.55)}
 .excel-espejo1 span{font-size:22px;line-height:1.2}
@@ -130,7 +130,7 @@ function esVer(){return MODO==='ver';}
 function hoyTexto(){try{return new Date().toLocaleDateString('es-CR',{weekday:'long',day:'numeric',month:'long'});}catch(e){return '';}}
 function guardar(){if(perfilActivo&&store[perfilActivo]){store[perfilActivo]._updatedAt=Date.now();}localStorage.setItem(KEY,JSON.stringify(store));if(!esVer()) document.getElementById('guardado').textContent='Guardado '+new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});}
 function crearPerfil(n,p){return {nombre:n,pin:p,productos:[],analisis:[],listas:[],muestras:[],blanco:'',_lock:null};}
-function initStore(){let raw=localStorage.getItem(KEY);if(raw){try{store=JSON.parse(raw);if(!store.perfil1)store.perfil1=crearPerfil('Perfil 1','2142');if(!store.perfil2)store.perfil2=crearPerfil('Vicente',null);return;}catch(e){}}store={perfil1:crearPerfil('Perfil 1','2142'),perfil2:crearPerfil('Vicente',null)};guardar();}
+function initStore(){let raw=localStorage.getItem(KEY);if(raw){try{store=JSON.parse(raw);if(!store.perfil1)store.perfil1=crearPerfil('Perfil 1','2142');if(!store.perfil2)store.perfil2=crearPerfil('Vicente',null);if(!store.perfil3)store.perfil3=crearPerfil('Abraham','1234');return;}catch(e){}}store={perfil1:crearPerfil('Perfil 1','2142'),perfil2:crearPerfil('Vicente',null),perfil3:crearPerfil('Abraham','1234')};guardar();}
 function datos(){return store[perfilActivo];}
 function nombreVisual(id){ return id==='perfil1' ? 'Josías' : store[id].nombre; }
 let catalogoAbierto=false; let controlesAbierto=false;
@@ -264,7 +264,7 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&perfilAc
 function formatearHecha(iso){if(!iso)return '';try{const d=new Date(iso);return `Hecha: ${d.getDate()} ${d.toLocaleDateString('es-ES',{month:'short'})}, ${d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'})}`;}catch(e){return '';}}
 function porc(m){if(!m.analisis.length)return 0;return Math.round(m.analisis.filter(a=>a.check).length/m.analisis.length*100);}
 function clasePorc(p){return p===0?'rojo':p===100?'verde':'amarillo';}
-function renderEntrada(){const cont=document.getElementById('botones-perfiles');cont.innerHTML='';['perfil1','perfil2'].forEach(id=>{const p=store[id];const btn=document.createElement('button');btn.className='perfil-btn';btn.innerHTML=`<b>${nombreVisual(id)}</b>`;btn.onclick=()=>elegirPerfil(id);cont.appendChild(btn);});}
+function renderEntrada(){const cont=document.getElementById('botones-perfiles');cont.innerHTML='';['perfil1','perfil2','perfil3'].forEach(id=>{const p=store[id];if(!p)return;const btn=document.createElement('button');btn.className='perfil-btn';btn.innerHTML=`<b>${nombreVisual(id)}</b>`;btn.onclick=()=>elegirPerfil(id);cont.appendChild(btn);});}
 function elegirPerfil(id){perfilPendientePin=id;const p=store[id];document.getElementById('modo-area').classList.add('hidden');if(p.pin){document.getElementById('pin-area').classList.remove('hidden');document.getElementById('pin-titulo').textContent='PIN de '+nombreVisual(id);document.getElementById('pin-input').value='';document.getElementById('pin-input').focus();}else mostrarModo(id);}
 function mostrarModo(id){
   perfilActivo=id;
@@ -320,7 +320,7 @@ document.getElementById('btn-tomar-edicion').onclick=()=>tomarEdicion();
 document.getElementById('btn-pasar-ver').onclick=()=>{ if(confirm('¿Pasar a SOLO VISUALIZAR?\n\nVas a dejar de editar en este dispositivo y vas a ver la tabla tipo Excel. Podés volver a tomar la edición cuando quieras.')) pasarAVer(); };
 document.getElementById('btn-entrar-pin').onclick=()=>{ if(document.getElementById('pin-input').value.trim()===store[perfilPendientePin].pin) mostrarModo(perfilPendientePin); else document.getElementById('pin-error').textContent='Clave incorrecta'; };
 document.getElementById('btn-cancelar-pin').onclick=()=>{ document.getElementById('pin-area').classList.add('hidden'); document.getElementById('modo-area').classList.add('hidden'); };
-document.getElementById('btn-cambiar-perfil').onclick=()=>{ perfilActivo=null; TOMANDO_EDICION=false; document.getElementById('app').classList.add('hidden'); document.getElementById('pantalla-entrada').classList.remove('hidden'); document.getElementById('modo-area').classList.add('hidden'); renderEntrada(); };
+document.getElementById('btn-cambiar-perfil').onclick=()=>{ limpiarBarraFija(); perfilActivo=null; TOMANDO_EDICION=false; document.getElementById('app').classList.add('hidden'); document.getElementById('pantalla-entrada').classList.remove('hidden'); document.getElementById('modo-area').classList.add('hidden'); renderEntrada(); };
 document.getElementById('btn-bajar-catalogo').onclick=async()=>{ const ok=await bajarDeNube(true); alert(ok?'Catálogo actualizado desde la nube':'No había catálogo en la nube para este perfil'); };
 function renderCatalogos(){const d=datos();const lp=document.getElementById('lista-productos');lp.innerHTML='';[...d.productos].sort((a,b)=>a.nombre.localeCompare(b.nombre)).forEach(p=>{const div=document.createElement('div');div.className='fila';div.innerHTML=`<span style="flex:1">${p.nombre}</span>`;if(!esVer()){const b1=document.createElement('button');b1.textContent='Editar';b1.className='btn';b1.onclick=()=>{const n=prompt('Editar',p.nombre);if(n){p.nombre=n.trim();guardar();renderTodo();syncToSheets();}};const b2=document.createElement('button');b2.textContent='Eliminar';b2.className='btn btn-rojo';b2.onclick=async()=>{if(confirm('¿Eliminar '+p.nombre+'?')){d.productos=d.productos.filter(x=>x.id!==p.id);guardar();renderTodo();await syncToSheets();await bajarDeNube(true);}};div.appendChild(b1);div.appendChild(b2);}lp.appendChild(div);});const la=document.getElementById('lista-analisis');la.innerHTML='';[...d.analisis].sort((a,b)=>a.nombre.localeCompare(b.nombre)).forEach(a=>{const div=document.createElement('div');div.className='fila';div.innerHTML=`<span style="flex:1">${a.nombre}</span>`;if(!esVer()){const b2=document.createElement('button');b2.textContent='Eliminar';b2.className='btn btn-rojo';b2.onclick=async()=>{if(confirm('¿Eliminar '+a.nombre+'?')){d.analisis=d.analisis.filter(x=>x.id!==a.id);guardar();renderTodo();await syncToSheets();await bajarDeNube(true);}};div.appendChild(b2);}la.appendChild(div);});const ll=document.getElementById('lista-listas');ll.innerHTML='';d.listas.forEach(l=>{const div=document.createElement('div');div.className='card';div.style.padding='10px';div.innerHTML=`<b>${l.nombre}</b> <span class="small">(${(l.analisisNombres||[]).join(', ')})</span>`;if(!esVer()){const f=document.createElement('div');f.className='fila';const bE=document.createElement('button');bE.textContent='Editar análisis';bE.className='btn';bE.onclick=()=>{const n=prompt('Análisis coma',(l.analisisNombres||[]).join(', '));if(n!==null){l.analisisNombres=n.split(',').map(s=>s.trim()).filter(Boolean);guardar();renderTodo();syncToSheets();}};const bD=document.createElement('button');bD.textContent='Eliminar lista';bD.className='btn btn-rojo';bD.onclick=async()=>{if(confirm('¿Eliminar '+l.nombre+'?')){d.listas=d.listas.filter(x=>x.id!==l.id);guardar();renderTodo();await syncToSheets();await bajarDeNube(true);}};f.appendChild(bE);f.appendChild(bD);div.appendChild(f);}ll.appendChild(div);});}
 function seleccionarProducto(n){ if(esVer()) return; document.getElementById('buscar-producto').value=n;document.getElementById('sug-producto').classList.add('hidden');document.getElementById('obs-producto-nuevo').focus(); }
@@ -403,12 +403,23 @@ function crearFilaAnalisis(m,a,esTerminada){
   checkWrap.appendChild(chk); checkWrap.appendChild(lb); fila.appendChild(checkWrap);
   return fila;
 }
-/* SOLO CAMBIO: Por muestra Excel - barra FIJA que sigue el scroll */
-function ajustarBarraFija(fijo,espacio){
-  if(!fijo||!espacio) return;
-  fijo.style.top='0px';
-  requestAnimationFrame(()=>{ espacio.style.height=fijo.offsetHeight+'px'; });
+/* SOLO CAMBIO: barra fija en body, no adentro de la tarjeta */
+let barraFijaActual=null; let barraEspacioActual=null; let barraListenerListo=false;
+function limpiarBarraFija(){ if(barraFijaActual && barraFijaActual.parentNode) barraFijaActual.parentNode.removeChild(barraFijaActual); barraFijaActual=null; barraEspacioActual=null; }
+function posicionarBarraFija(){
+  if(!barraFijaActual) return;
+  let top=0;
+  try{ if(window.visualViewport) top=Math.max(0,window.visualViewport.offsetTop||0); }catch(e){}
+  barraFijaActual.style.top=top+'px';
+  if(barraEspacioActual){ requestAnimationFrame(()=>{ if(barraEspacioActual) barraEspacioActual.style.height=barraFijaActual.offsetHeight+'px'; }); }
 }
+function instalarBarraListener(){
+  if(barraListenerListo) return; barraListenerListo=true;
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize',posicionarBarraFija); window.visualViewport.addEventListener('scroll',posicionarBarraFija); }
+  window.addEventListener('scroll',posicionarBarraFija,{passive:true});
+  window.addEventListener('resize',posicionarBarraFija);
+}
+function ajustarBarraFija(fijo,espacio){ barraFijaActual=fijo; barraEspacioActual=espacio; instalarBarraListener(); posicionarBarraFija(); }
 function crearExcelMuestra(m,visibles){
   const box=document.createElement('div');
   const p=porc(m); const cp=clasePorc(p);
@@ -418,7 +429,7 @@ function crearExcelMuestra(m,visibles){
   fijo.appendChild(esp1);
   const esp2=document.createElement('div'); esp2.className='excel-espejo2';
   fijo.appendChild(esp2);
-  box.appendChild(fijo);
+  document.body.appendChild(fijo);
   const espacio=document.createElement('div'); espacio.className='excel-fijo-espacio';
   box.appendChild(espacio);
   setTimeout(()=>ajustarBarraFija(fijo,espacio),30);
@@ -483,6 +494,7 @@ function renderMuestras(){
   const tabsVista=document.getElementById('vista-tabs');
   const panel=document.getElementById('panel-analisis');
   if(esVer()){
+    limpiarBarraFija();
     if(tabsVista) tabsVista.style.display='none';
     if(panel) panel.classList.add('hidden');
     document.getElementById('carrusel-wrap').classList.add('hidden');
@@ -492,6 +504,7 @@ function renderMuestras(){
   if(tabsVista) tabsVista.style.display='flex';
   const visibles=d.muestras.filter(m=>!m.oculta);
   if(VISTA==='analisis'){
+    limpiarBarraFija();
     document.getElementById('carrusel-wrap').classList.add('hidden');
     document.getElementById('lista-muestras').innerHTML='';
     if(panel) panel.classList.remove('hidden');
@@ -501,10 +514,11 @@ function renderMuestras(){
   }
   if(panel) panel.classList.add('hidden');
   document.getElementById('carrusel-wrap').classList.add('hidden');
-  if(!visibles.length){ document.getElementById('lista-muestras').innerHTML='<span class="small">Sin muestras todavía</span>'; const oc2=document.getElementById('lista-ocultas');oc2.innerHTML='';d.muestras.filter(m=>m.oculta).forEach(m=>oc2.appendChild(crearTarjeta(m,true))); return; }
+  if(!visibles.length){ limpiarBarraFija(); document.getElementById('lista-muestras').innerHTML='<span class="small">Sin muestras todavía</span>'; const oc2=document.getElementById('lista-ocultas');oc2.innerHTML='';d.muestras.filter(m=>m.oculta).forEach(m=>oc2.appendChild(crearTarjeta(m,true))); return; }
   if(carruselIndice<0) carruselIndice=0; if(carruselIndice>=visibles.length) carruselIndice=visibles.length-1;
   const activa=visibles[carruselIndice];
   const cont=document.getElementById('lista-muestras'); cont.innerHTML='';
+  limpiarBarraFija();
   cont.appendChild(crearExcelMuestra(activa,visibles));
   const oc=document.getElementById('lista-ocultas');oc.innerHTML='';const ocultas=d.muestras.filter(m=>m.oculta);if(!ocultas.length)oc.innerHTML='<span class="small">No hay ocultas</span>';ocultas.forEach(m=>oc.appendChild(crearTarjeta(m,true)));
 }
